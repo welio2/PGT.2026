@@ -442,6 +442,24 @@
             line-height: 1.45;
         }
 
+        .settings-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .settings-tab.profile-action {
+            width: auto;
+            text-align: center;
+        }
+
+        .settings-tab[aria-selected="true"] {
+            border-color: rgba(245,197,66,0.55);
+            background: rgba(245,197,66,0.14);
+            color: #f5c542;
+        }
+
         .language-setting {
             display: grid;
             gap: 7px;
@@ -641,6 +659,281 @@
             background: rgba(255,255,255,0.08);
         }
 
+        .skin-picker {
+            margin-top: 12px;
+            padding: 14px 10px 6px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .skin-picker h2,
+        .skin-commands h2 {
+            margin-bottom: 8px;
+            color: #f5c542;
+            font-size: 1rem;
+        }
+
+        .skin-picker p,
+        .skin-commands p {
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.76);
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+
+        .skin-picker-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .skin-picker-option {
+            display: grid;
+            gap: 7px;
+            min-width: 0;
+            padding: 9px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            color: #f3f3f3;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .skin-picker-option:hover:not(:disabled),
+        .skin-picker-option:focus-visible {
+            border-color: rgba(245,197,66,0.65);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .skin-picker-option.is-active {
+            border-color: #f5c542;
+            box-shadow: 0 0 0 1px rgba(245,197,66,0.25);
+        }
+
+        .skin-picker-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.72;
+        }
+
+        .skin-picker-swatch {
+            display: block;
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #64748b;
+        }
+
+        .skin-picker-swatch[data-skin-id="neon"] { background: linear-gradient(90deg, #a78bfa, #38bdf8); }
+        .skin-picker-swatch[data-skin-id="arcade"] { background: linear-gradient(90deg, #84cc16, #facc15); }
+        .skin-picker-swatch[data-skin-id="ocean"] { background: linear-gradient(90deg, #0ea5e9, #14b8a6); }
+        .skin-picker-swatch[data-skin-id="green"] { background: linear-gradient(90deg, #22c55e, #a3e635); }
+        .skin-picker-swatch[data-skin-id="red"] { background: linear-gradient(90deg, #ef4444, #fb7185); }
+        .skin-picker-swatch[data-skin-id="blue"] { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+        .skin-picker-swatch[data-skin-id="purple"] { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+        .skin-picker-swatch[data-skin-id="orange"] { background: linear-gradient(90deg, #f97316, #facc15); }
+        .skin-picker-swatch[data-skin-id="pink"] { background: linear-gradient(90deg, #ec4899, #f9a8d4); }
+        .skin-picker-swatch[data-skin-id="legendary"] { background: linear-gradient(90deg, #f59e0b, #fde68a); }
+        .skin-picker-swatch[data-skin-id="mission"] { background: linear-gradient(90deg, #22d3ee, #6366f1); }
+
+        .skin-picker-name {
+            color: #fff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .skin-picker-state {
+            color: rgba(255,255,255,0.68);
+            font-size: 0.72rem;
+            line-height: 1.35;
+        }
+
+        .skin-picker-status {
+            min-height: 1.4em;
+            margin-top: 10px !important;
+            color: #a7f3d0 !important;
+            overflow-wrap: anywhere;
+        }
+
+        .skin-commands {
+            margin-top: 12px;
+            padding: 14px 10px 6px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .skin-command-form {
+            display: grid;
+            gap: 8px;
+        }
+
+        .skin-command-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 10px;
+            background: #101725;
+            color: #fff;
+            font: inherit;
+        }
+
+        .skin-command-status {
+            min-height: 1.4em;
+            margin-top: 10px !important;
+            color: #a7f3d0 !important;
+            overflow-wrap: anywhere;
+        }
+
+        html.skin-neon body {
+            background: radial-gradient(circle at top, #30204f, #10152e 60%, #070812 100%) !important;
+        }
+
+        html.skin-neon .hero,
+        html.skin-neon .option-card,
+        html.skin-neon .info-box { border-color: rgba(167, 139, 250, 0.46); }
+        html.skin-neon .btn { background: linear-gradient(135deg, #a78bfa, #38bdf8); }
+        html.skin-neon .info-box strong { color: #a7f3ff; }
+
+        html.skin-arcade body {
+            background: radial-gradient(circle at top, #27351b, #121b13 60%, #080d0a 100%) !important;
+        }
+
+        html.skin-arcade .hero,
+        html.skin-arcade .option-card,
+        html.skin-arcade .info-box { border-color: rgba(190, 242, 100, 0.42); }
+        html.skin-arcade .btn { background: linear-gradient(135deg, #bef264, #facc15); color: #17210e; }
+        html.skin-arcade .info-box strong { color: #bef264; }
+
+        html.skin-ocean body {
+            background: radial-gradient(circle at top, #123f5c, #0b1c32 60%, #050b16 100%) !important;
+        }
+
+        html.skin-ocean .hero,
+        html.skin-ocean .option-card,
+        html.skin-ocean .info-box { border-color: rgba(103, 232, 249, 0.42); }
+        html.skin-ocean .btn { background: linear-gradient(135deg, #22d3ee, #3b82f6); }
+        html.skin-ocean .info-box strong { color: #67e8f9; }
+
+        html.skin-green body {
+            background: radial-gradient(circle at top, #14532d, #0b2418 60%, #040c08 100%) !important;
+        }
+
+        html.skin-green .hero,
+        html.skin-green .option-card,
+        html.skin-green .info-box {
+            border-color: rgba(74, 222, 128, 0.46);
+        }
+
+        html.skin-green .btn {
+            background: linear-gradient(135deg, #4ade80, #16a34a);
+            color: #052e16;
+        }
+
+        html.skin-green .info-box strong { color: #4ade80; }
+
+        html.skin-red body {
+            background: radial-gradient(circle at top, #7f1d1d, #301316 60%, #100609 100%) !important;
+        }
+
+        html.skin-red .hero,
+        html.skin-red .option-card,
+        html.skin-red .info-box {
+            border-color: rgba(248, 113, 113, 0.48);
+        }
+
+        html.skin-red .btn {
+            background: linear-gradient(135deg, #f87171, #dc2626);
+            color: #450a0a;
+        }
+
+        html.skin-red .info-box strong { color: #f87171; }
+
+        html.skin-blue body {
+            background: radial-gradient(circle at top, #1e3a8a, #111b3b 60%, #050816 100%) !important;
+        }
+
+        html.skin-blue .hero,
+        html.skin-blue .option-card,
+        html.skin-blue .info-box {
+            border-color: rgba(96, 165, 250, 0.5);
+        }
+
+        html.skin-blue .btn {
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+            color: #0c1a3b;
+        }
+
+        html.skin-blue .info-box strong { color: #60a5fa; }
+
+        html.skin-purple body {
+            background: radial-gradient(circle at top, #581c87, #24133d 60%, #090612 100%) !important;
+        }
+
+        html.skin-purple .hero,
+        html.skin-purple .option-card,
+        html.skin-purple .info-box {
+            border-color: rgba(192, 132, 252, 0.52);
+        }
+
+        html.skin-purple .btn {
+            background: linear-gradient(135deg, #c084fc, #7e22ce);
+            color: #240b36;
+        }
+
+        html.skin-purple .info-box strong { color: #d8b4fe; }
+
+        html.skin-orange body {
+            background: radial-gradient(circle at top, #7c2d12, #3a1b13 60%, #100906 100%) !important;
+        }
+
+        html.skin-orange .hero,
+        html.skin-orange .option-card,
+        html.skin-orange .info-box {
+            border-color: rgba(251, 146, 60, 0.52);
+        }
+
+        html.skin-orange .btn {
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            color: #431407;
+        }
+
+        html.skin-orange .info-box strong { color: #fdba74; }
+
+        html.skin-pink body {
+            background: radial-gradient(circle at top, #831843, #3b142c 60%, #100610 100%) !important;
+        }
+
+        html.skin-pink .hero,
+        html.skin-pink .option-card,
+        html.skin-pink .info-box {
+            border-color: rgba(244, 114, 182, 0.52);
+        }
+
+        html.skin-pink .btn {
+            background: linear-gradient(135deg, #f472b6, #db2777);
+            color: #500724;
+        }
+
+        html.skin-pink .info-box strong { color: #f9a8d4; }
+
+        html.skin-legendary body {
+            background: radial-gradient(circle at top, #54401a, #231b30 58%, #090812 100%) !important;
+        }
+
+        html.skin-legendary .hero,
+        html.skin-legendary .option-card,
+        html.skin-legendary .info-box {
+            border-color: rgba(253, 224, 71, 0.62);
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.12), 0 25px 65px rgba(0,0,0,0.32);
+        }
+
+        html.skin-legendary .btn {
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #281b08;
+        }
+
+        html.skin-legendary .info-box strong { color: #fde68a; }
+
         @media (max-width: 860px) {
             .hero h1 {
                 font-size: 2.4rem;
@@ -686,6 +979,7 @@
                 <li><span data-i18n="gameCelebrity">Acerte o Famoso</span> <strong data-score-total="famosos">0</strong></li>
                 <li><span data-i18n="gameFlag">Adivinhe a Bandeira</span> <strong data-score-total="bandeiras">0</strong></li>
                 <li><span data-i18n="gameCapitals">Capitais dos Países</span> <strong data-score-total="capitais">0</strong></li>
+                <li><span data-i18n="gameRunner">Corrida Relâmpago</span> <strong data-score-total="corrida">0</strong></li>
                 <li><span data-i18n="gameRiddles">Charadas do Sócrates</span> <strong data-score-total="charadas">0</strong></li>
                 <li><span data-i18n="gameHangman">Forca</span> <strong data-score-total="forca">0</strong></li>
                 <li><span data-i18n="gameMole">Jogo da Marmota</span> <strong data-score-total="marmota">0</strong></li>
@@ -712,32 +1006,64 @@
         <section class="settings-menu" id="settings-menu" aria-label="Configuração do perfil" data-i18n-aria-label="settingsMenuLabel" hidden>
             <h2 class="settings-title" data-i18n="settings">Configuração</h2>
             <p class="settings-description" data-i18n="settingsDescription">Gerencie seu nome e sua foto de perfil.</p>
-            <label class="language-setting" for="language-select">
-                <span data-i18n="languageLabel">Idioma</span>
-                <select class="language-select" id="language-select">
-                    <option value="en">English</option>
-                    <option value="es">Español</option>
-                    <option value="de">Deutsch</option>
-                    <option value="pt-BR">Português (Brasil)</option>
-                    <option value="ja">日本語</option>
-                    <option value="ru">Русский</option>
-                    <option value="fr">Français</option>
-                    <option value="it">Italiano</option>
-                </select>
-            </label>
-            <p class="language-status" id="language-status" role="status" aria-live="polite"></p>
-            <label class="preference-toggle" for="show-explanatory-text">
-                <input id="show-explanatory-text" type="checkbox" checked>
-                <span data-i18n="showExplanations">Mostrar textos explicativos</span>
-            </label>
-            <p class="preference-status" id="explanatory-text-status" role="status" aria-live="polite"></p>
-            <div class="profile-actions">
-                <button class="profile-action" type="button" id="change-photo" data-i18n="changePhoto">Editar foto de perfil</button>
-                <button class="profile-action" type="button" id="remove-photo" data-i18n="removePhoto" hidden>Remover foto</button>
-                <input class="visually-hidden" id="photo-input" type="file" accept="image/*">
-                <button class="profile-action" type="button" id="change-name" data-i18n="changeName">Trocar nome</button>
-                <button class="profile-action" type="button" id="logout-profile" data-i18n="logout">Sair</button>
+            <div class="settings-tabs" role="tablist" aria-label="Abas de configuração" data-i18n-aria-label="settingsTabsLabel">
+                <button class="profile-action settings-tab" id="settings-general-tab" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel" data-i18n="settingsGeneralTab">Geral</button>
+                <button class="profile-action settings-tab" id="settings-skins-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-skins-panel" tabindex="-1" data-i18n="settingsSkinsTab">Trocar skin</button>
+                <button class="profile-action settings-tab" id="settings-skin-commands-tab" type="button" role="tab" aria-selected="false" aria-controls="skin-menu" tabindex="-1" data-i18n="settingsSkinCommandsTab">Comandos</button>
             </div>
+            <div id="settings-general-panel" role="tabpanel" aria-labelledby="settings-general-tab">
+                <label class="language-setting" for="language-select">
+                    <span data-i18n="languageLabel">Idioma</span>
+                    <select class="language-select" id="language-select">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="de">Deutsch</option>
+                        <option value="pt-BR">Português (Brasil)</option>
+                        <option value="ja">日本語</option>
+                        <option value="ru">Русский</option>
+                        <option value="fr">Français</option>
+                        <option value="it">Italiano</option>
+                    </select>
+                </label>
+                <p class="language-status" id="language-status" role="status" aria-live="polite"></p>
+                <label class="language-setting" for="color-scheme-select">
+                    <span data-i18n="colorSchemeLabel">Modo de cor</span>
+                    <select class="language-select" id="color-scheme-select">
+                        <option value="dark" data-i18n="colorSchemeDark">Modo escuro</option>
+                        <option value="light" data-i18n="colorSchemeLight">Modo claro</option>
+                    </select>
+                </label>
+                <p class="preference-status" id="color-scheme-status" role="status" aria-live="polite"></p>
+                <label class="preference-toggle" for="show-explanatory-text">
+                    <input id="show-explanatory-text" type="checkbox" checked>
+                    <span data-i18n="showExplanations">Mostrar textos explicativos</span>
+                </label>
+                <p class="preference-status" id="explanatory-text-status" role="status" aria-live="polite"></p>
+                <div class="profile-actions">
+                    <button class="profile-action" type="button" id="change-photo" data-i18n="changePhoto">Editar foto de perfil</button>
+                    <button class="profile-action" type="button" id="remove-photo" data-i18n="removePhoto" hidden>Remover foto</button>
+                    <input class="visually-hidden" id="photo-input" type="file" accept="image/*">
+                    <button class="profile-action" type="button" id="change-name" data-i18n="changeName">Trocar nome</button>
+                    <button class="profile-action" type="button" id="logout-profile" data-i18n="logout">Sair</button>
+                </div>
+            </div>
+            <section class="skin-picker" id="settings-skins-panel" role="tabpanel" aria-labelledby="settings-skins-tab" aria-label="Escolha uma skin" data-i18n-aria-label="skinPickerTitle" hidden>
+                <h2 data-i18n="skinPickerTitle">Escolha uma skin</h2>
+                <p data-i18n="skinPickerHelp">Selecione uma skin desbloqueada para aplicar. Conquiste mais conquistas para liberar outras.</p>
+                <div class="skin-picker-options" id="skin-picker-options" role="group" aria-label="Escolha uma skin" data-i18n-aria-label="skinPickerTitle"></div>
+                <p class="skin-picker-status" id="skin-picker-status" role="status" aria-live="polite"></p>
+                <p id="skin-achievement-progress" role="status" aria-live="polite"></p>
+            </section>
+            <section class="skin-commands" id="skin-menu" role="tabpanel" aria-labelledby="settings-skin-commands-tab" aria-label="Comandos de skins" data-i18n-aria-label="skinCommandsTitle" hidden>
+                <h2 data-i18n="skinCommandsTitle">Comandos de skins</h2>
+                <p data-i18n="skinCommandsHelp">Digite help para ver comandos. Desbloqueie skins ao alcançar conquistas.</p>
+                <form class="skin-command-form" id="skin-command-form">
+                    <label for="skin-command-input" data-i18n="skinCommandLabel">Comando</label>
+                    <input class="skin-command-input" id="skin-command-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="skinCommandPlaceholder" placeholder="Ex.: unlock green">
+                    <button class="profile-action" type="submit" data-i18n="skinCommandRun">Executar</button>
+                </form>
+                <p class="skin-command-status" id="skin-command-status" role="status" aria-live="polite"></p>
+            </section>
         </section>
     </aside>
 
@@ -750,7 +1076,7 @@
     <main class="menu-container" id="menu-container" hidden>
         <section class="hero">
             <h1 id="menu-title">Olá!</h1>
-            <p data-explanatory-text data-i18n="heroDescription">Escolha um dos 15 jogos abaixo para começar.</p>
+            <p data-explanatory-text data-i18n="heroDescription">Escolha um dos 16 jogos abaixo para começar.</p>
         </section>
 
         <section class="options-grid">
@@ -783,6 +1109,14 @@
                 <p data-explanatory-text data-i18n="descriptionCapitals">Teste seus conhecimentos de geografia reconhecendo capitais do mundo.</p>
                 <div class="button-group">
                     <a class="btn" href="jogo-capitais.html" data-i18n-play="gameCapitals">Jogar Capitais</a>
+                </div>
+            </article>
+
+            <article class="option-card">
+                <h2><span aria-hidden="true">🐦</span> <span data-i18n="gameRunner">Corrida Relâmpago</span></h2>
+                <p data-explanatory-text data-i18n="descriptionRunner">Guie uma ave veloz por trilhas abertas e salte sobre cães e cactos.</p>
+                <div class="button-group">
+                    <a class="btn" href="jogo-corrida-relampago.html" data-i18n-play="gameRunner">Jogar Corrida Relâmpago</a>
                 </div>
             </article>
 
@@ -891,7 +1225,7 @@
         </section>
 
         <footer>
-            <p data-explanatory-text data-i18n="footerMenu">Menu com 15 jogos em ordem alfabética.</p>
+            <p data-explanatory-text data-i18n="footerMenu">Menu com 16 jogos em ordem alfabética.</p>
             <p class="grand-score"><span data-i18n="totalScore">Pontuação total dos jogos</span>: <span data-score-grand-total>0</span></p>
         </footer>
     </main>
@@ -916,6 +1250,65 @@
         const weeklyChallengeList = document.getElementById('weekly-challenge-list');
         const achievementMenu = document.getElementById('achievement-menu');
         const settingsMenu = document.getElementById('settings-menu');
+        const settingsGeneralTab = document.getElementById('settings-general-tab');
+        const settingsSkinsTab = document.getElementById('settings-skins-tab');
+        const settingsSkinCommandsTab = document.getElementById('settings-skin-commands-tab');
+        const settingsGeneralPanel = document.getElementById('settings-general-panel');
+        const settingsSkinsPanel = document.getElementById('settings-skins-panel');
+        const skinMenu = document.getElementById('skin-menu');
+        const skinCommandInput = document.getElementById('skin-command-input');
+        const skinCommandStatus = document.getElementById('skin-command-status');
+        const skinPickerOptions = document.getElementById('skin-picker-options');
+        const skinPickerStatus = document.getElementById('skin-picker-status');
+        const skinAchievementProgress = document.getElementById('skin-achievement-progress');
+        const skinAchievementRequirements = {
+            neon: 5,
+            green: 10,
+            arcade: 15,
+            red: 20,
+            blue: 25,
+            ocean: 30,
+            purple: 35,
+            orange: 40,
+            pink: 45,
+            legendary: 50
+        };
+        const skinMissionRequirements = { mission: 5 };
+        const skinNames = {
+            neon: 'skinNeon',
+            arcade: 'skinArcade',
+            ocean: 'skinOcean',
+            green: 'skinGreen',
+            red: 'skinRed',
+            blue: 'skinBlue',
+            purple: 'skinPurple',
+            orange: 'skinOrange',
+            pink: 'skinPink',
+            legendary: 'skinLegendary',
+            mission: 'skinMission'
+        };
+        const unlockedSkinsStorageKey = 'buuro-unlocked-skins-v1';
+        const activeSkinStorageKey = 'buuro-active-skin-v1';
+        let unlockedSkinIds = new Set();
+        let activeSkinId = 'default';
+        let unlockedAchievementCount = 0;
+        let completedMissionCount = 0;
+        try {
+            const savedSkins = JSON.parse(localStorage.getItem(unlockedSkinsStorageKey) || '[]');
+            if (Array.isArray(savedSkins)) {
+                unlockedSkinIds = new Set(savedSkins.filter((id) => (
+                    typeof id === 'string' && Object.prototype.hasOwnProperty.call(skinNames, id)
+                )));
+            } else {
+                console.error('O histórico de skins está em um formato inválido.');
+            }
+            const savedActiveSkin = localStorage.getItem(activeSkinStorageKey);
+            if (savedActiveSkin === 'default' || Object.prototype.hasOwnProperty.call(skinNames, savedActiveSkin)) {
+                activeSkinId = savedActiveSkin;
+            }
+        } catch (error) {
+            console.error('Não foi possível carregar as skins salvas.', error);
+        }
         const achievementSummary = document.getElementById('achievement-summary');
         const achievementList = document.getElementById('achievement-list');
         const achievementToast = document.getElementById('achievement-toast');
@@ -935,6 +1328,7 @@
             'no Tetris': 'gameTetris',
             'no Jogo da Marmota': 'gameMole',
             'em Capitais dos Países': 'gameCapitals',
+            'na Corrida Relâmpago': 'gameRunner',
             'em Adivinhe a Bandeira': 'gameFlag',
             'no Jogo do Pontinho': 'gameDots',
             'no Jogo do Bilhão': 'gameBillion',
@@ -958,13 +1352,14 @@
             ['Vença sem errar nenhum disparo.', 'achievementDescriptionPerfectNavalVictory'],
             ['Vença sem nenhum navio seu ser atingido.', 'achievementDescriptionFlawlessNavalVictory'],
             ['Vença cinco batalhas navais.', 'achievementDescriptionFiveNavalVictories'],
-            ['Ganhe pelo menos 100 pontos em todos os treze jogos.', 'achievementDescriptionScoreAllGames'],
+            ['Ganhe pelo menos 100 pontos em todos os quatorze jogos.', 'achievementDescriptionScoreAllGames'],
+            ['Conclua uma partida do Magnitude com 100% de precisão.', 'achievementDescriptionPerfectMagnitude'],
             ['Ganhe pontos em pelo menos três jogos diferentes.', 'achievementDescriptionScoreThreeGames'],
             ['Ganhe pontos em pelo menos cinco jogos diferentes.', 'achievementDescriptionScoreFiveGames'],
             ['Ganhe pontos em pelo menos seis jogos diferentes.', 'achievementDescriptionScoreSixGames'],
             ['Encontre moedas e acumule 500 pontos no Jogo dos Copos.', 'achievementDescriptionCoinsAndScore'],
             ['Some pelo menos 500 pontos em quatro jogos diferentes.', 'achievementDescriptionScoreFourGames'],
-            ['Ganhe pontos em todos os treze jogos.', 'achievementDescriptionExploreAllGames']
+            ['Ganhe pontos em todos os quatorze jogos.', 'achievementDescriptionExploreAllGames']
         ]);
         const getAchievementDescription = (achievement) => (
             (() => {
@@ -998,6 +1393,7 @@
                     'Ganhe pontos nas Charadas do Sócrates.': 'gameRiddles',
                     'Ganhe pontos no Solitário.': 'gameSolitaire',
                     'Ganhe pontos no jogo Magnitude.': 'gameMagnitude',
+                    'Ganhe pontos na Corrida Relâmpago.': 'gameRunner',
                     'Conclua uma partida e ganhe pontos no Acerte o Famoso.': 'gameCelebrity',
                     'Ganhe pontos no Jogo da Marmota.': 'gameMole',
                     'Ganhe pontos no jogo de Capitais.': 'gameCapitals',
@@ -1024,7 +1420,7 @@
         const queryName = params.get('nome');
         const returningToMenu = params.get('menu') === '1';
         let playerName = (queryName || '').trim();
-        const scoreGames = ['forca', 'velha', 'bilhao', 'charadas', 'solitario', 'memoria', 'magnitude', 'famosos', 'copos', 'tetris', 'marmota', 'capitais', 'bandeiras', 'pontinho'];
+        const scoreGames = ['forca', 'velha', 'bilhao', 'charadas', 'solitario', 'memoria', 'magnitude', 'famosos', 'copos', 'tetris', 'marmota', 'capitais', 'corrida', 'bandeiras', 'pontinho'];
         const originalScoreGames = scoreGames.filter((game) => game !== 'famosos');
         const unlockedBattleAchievementIds = (() => {
             try {
@@ -1036,6 +1432,21 @@
                 return new Set();
             }
         })();
+        const magnitudeAchievementStorageKeyForProfile = () => (
+            `buuro-magnitude-achievements-v1:${window.GameScoreCounter.getProfileId()}`
+        );
+        const loadMagnitudeAchievementIds = () => {
+            try {
+                const unlocked = JSON.parse(localStorage.getItem(magnitudeAchievementStorageKeyForProfile()) || '[]');
+                return Array.isArray(unlocked)
+                    ? new Set(unlocked.filter((id) => typeof id === 'string'))
+                    : new Set();
+            } catch (error) {
+                console.error('Não foi possível carregar as conquistas do Magnitude.', error);
+                return new Set();
+            }
+        };
+        let unlockedMagnitudeAchievementIds = loadMagnitudeAchievementIds();
         const achievementDefinitions = [
             { name: 'Primeiros pontos', description: 'Some pontos em qualquer jogo.', unlocked: (scores, total) => total > 0 },
             { name: 'Colecionador', description: 'Acumule 500 pontos no total.', unlocked: (scores, total) => total >= 500 },
@@ -1047,6 +1458,11 @@
             { name: 'Memória afiada', description: 'Conclua uma partida do Mega Jogo da Memória.', unlocked: (scores) => scores.memoria > 0 },
             { name: 'Rei do Solitário', description: 'Ganhe pontos no Solitário.', unlocked: (scores) => scores.solitario > 0 },
             { name: 'Olho de escala', description: 'Ganhe pontos no jogo Magnitude.', unlocked: (scores) => scores.magnitude > 0 },
+            { name: 'Precisão absoluta', nameKey: 'achievementPerfectMagnitude', description: 'Conclua uma partida do Magnitude com 100% de precisão.', unlocked: () => unlockedMagnitudeAchievementIds.has('perfect-run') },
+            { name: 'Primeira arrancada', nameKey: 'achievementRunnerStart', description: 'Ganhe pontos na Corrida Relâmpago.', unlocked: (scores) => scores.corrida > 0 },
+            { name: 'Cão ficou para trás', nameKey: 'achievementRunnerDog', description: 'Acumule 250 pontos na Corrida Relâmpago.', unlocked: (scores) => scores.corrida >= 250 },
+            { name: 'Veloz como um raio', nameKey: 'achievementRunnerFast', description: 'Acumule 750 pontos na Corrida Relâmpago.', unlocked: (scores) => scores.corrida >= 750 },
+            { name: 'Lenda da trilha', nameKey: 'achievementRunnerLegend', description: 'Acumule 1.500 pontos na Corrida Relâmpago.', unlocked: (scores) => scores.corrida >= 1500 },
             { name: 'Primeiro rosto reconhecido', description: 'Conclua uma partida e ganhe pontos no Acerte o Famoso.', unlocked: (scores) => scores.famosos > 0 },
             { name: 'Olho de celebridade', description: 'Acumule 100 pontos no Acerte o Famoso.', unlocked: (scores) => scores.famosos >= 100 },
             { name: 'Caçador de famosos', description: 'Acumule 500 pontos no Acerte o Famoso.', unlocked: (scores) => scores.famosos >= 500 },
@@ -1088,7 +1504,7 @@
             { name: 'Mira perfeita', description: 'Vença sem errar nenhum disparo.', unlocked: () => unlockedBattleAchievementIds.has('perfect-victory') },
             { name: 'Frota intacta', description: 'Vença sem nenhum navio seu ser atingido.', unlocked: () => unlockedBattleAchievementIds.has('flawless-victory') },
             { name: 'Lenda naval', description: 'Vença cinco batalhas navais.', unlocked: () => unlockedBattleAchievementIds.has('five-wins') },
-            { name: 'Treze jogos, uma lenda', description: 'Ganhe pelo menos 100 pontos em todos os treze jogos.', unlocked: (scores) => originalScoreGames.every((game) => scores[game] >= 100) },
+            { name: 'Quatorze jogos, uma lenda', description: 'Ganhe pelo menos 100 pontos em todos os quatorze jogos.', unlocked: (scores) => originalScoreGames.every((game) => scores[game] >= 100) },
             { name: 'Trinca de jogos', description: 'Ganhe pontos em pelo menos três jogos diferentes.', unlocked: (scores) => scoreGames.filter((game) => scores[game] > 0).length >= 3 },
             { name: 'Colecionador de modalidades', description: 'Ganhe pontos em pelo menos cinco jogos diferentes.', unlocked: (scores) => scoreGames.filter((game) => scores[game] > 0).length >= 5 },
             { name: 'Maratonista', description: 'Acumule 2.500 pontos no total.', unlocked: (scores, total) => total >= 2500 },
@@ -1136,19 +1552,238 @@
             { name: 'Bilionário', nameKey: 'achievementBillionPoints', threshold: 1000000000, descriptionKey: 'achievementTotalScoreMilestone', unlocked: (scores, total) => total >= 1000000000 },
             { name: 'Bilionário duplo', nameKey: 'achievementTwoBillionPoints', threshold: 2000000000, descriptionKey: 'achievementTotalScoreMilestone', unlocked: (scores, total) => total >= 2000000000 },
             { name: 'Lenda dos dez bilhões', nameKey: 'achievementTenBillionPoints', threshold: 10000000000, descriptionKey: 'achievementTotalScoreMilestone', unlocked: (scores, total) => total >= 10000000000 },
-            { name: 'Explorador', description: 'Ganhe pontos em todos os treze jogos.', unlocked: (scores) => originalScoreGames.every((game) => scores[game] > 0) }
+            { name: 'Explorador', description: 'Ganhe pontos em todos os quatorze jogos.', unlocked: (scores) => originalScoreGames.every((game) => scores[game] > 0) }
         ];
-        const achievementStorageKey = 'buuro-unlocked-achievements-v1';
+        const setSkinCommandStatus = (key, values) => {
+            skinCommandStatus.textContent = translate(key, values);
+        };
+        const setSkinPickerStatus = (key, values) => {
+            skinPickerStatus.textContent = translate(key, values);
+        };
+        const updateMissionSkinUnlock = () => {
+            completedMissionCount = window.GameChallenges.getCompletedMissionCount();
+            const required = skinMissionRequirements.mission;
+            if (completedMissionCount < required || unlockedSkinIds.has('mission')) return;
+
+            const nextUnlocked = new Set(unlockedSkinIds);
+            nextUnlocked.add('mission');
+            try {
+                localStorage.setItem(unlockedSkinsStorageKey, JSON.stringify(Array.from(nextUnlocked)));
+            } catch (error) {
+                console.error('Não foi possível salvar o desbloqueio da skin de missões.', error);
+                setSkinCommandStatus('skinCommandStorageError');
+                return;
+            }
+            unlockedSkinIds = nextUnlocked;
+            setSkinCommandStatus('skinCommandUnlocked', { skin: translate(skinNames.mission) });
+        };
+        const updateSkinAchievementProgress = () => {
+            skinAchievementProgress.textContent = translate('skinAchievementProgress', {
+                neon: Math.min(unlockedAchievementCount, skinAchievementRequirements.neon),
+                green: Math.min(unlockedAchievementCount, skinAchievementRequirements.green),
+                arcade: Math.min(unlockedAchievementCount, skinAchievementRequirements.arcade),
+                red: Math.min(unlockedAchievementCount, skinAchievementRequirements.red),
+                blue: Math.min(unlockedAchievementCount, skinAchievementRequirements.blue),
+                ocean: Math.min(unlockedAchievementCount, skinAchievementRequirements.ocean),
+                purple: Math.min(unlockedAchievementCount, skinAchievementRequirements.purple),
+                orange: Math.min(unlockedAchievementCount, skinAchievementRequirements.orange),
+                pink: Math.min(unlockedAchievementCount, skinAchievementRequirements.pink),
+                legendary: Math.min(unlockedAchievementCount, skinAchievementRequirements.legendary)
+            });
+        };
+        const applyActiveSkin = () => {
+            Object.keys(skinNames).forEach((skin) => {
+                document.documentElement.classList.remove(`skin-${skin}`);
+            });
+            if (activeSkinId !== 'default') document.documentElement.classList.add(`skin-${activeSkinId}`);
+        };
+        const renderSkinPicker = () => {
+            skinPickerOptions.replaceChildren();
+            const skinIds = ['default', ...Object.keys(skinNames)];
+            skinIds.forEach((skin) => {
+                const isDefault = skin === 'default';
+                const missionRequired = skinMissionRequirements[skin];
+                const required = isDefault ? 0 : missionRequired || skinAchievementRequirements[skin];
+                const progress = missionRequired ? completedMissionCount : unlockedAchievementCount;
+                const isUnlocked = isDefault || unlockedSkinIds.has(skin);
+                const canUnlock = !isUnlocked && progress >= required;
+                const isActive = activeSkinId === skin;
+                const name = translate(isDefault ? 'skinClassic' : skinNames[skin]);
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'skin-picker-option';
+                option.dataset.skinId = skin;
+                option.setAttribute('aria-pressed', String(isActive));
+                option.disabled = isActive || (!isUnlocked && !canUnlock);
+                if (isActive) option.classList.add('is-active');
+
+                const swatch = document.createElement('span');
+                swatch.className = 'skin-picker-swatch';
+                swatch.dataset.skinId = skin;
+                swatch.setAttribute('aria-hidden', 'true');
+
+                const skinName = document.createElement('span');
+                skinName.className = 'skin-picker-name';
+                skinName.textContent = name;
+
+                const state = document.createElement('span');
+                state.className = 'skin-picker-state';
+                if (isActive) {
+                    state.textContent = translate('skinPickerEquipped');
+                } else if (isUnlocked) {
+                    state.textContent = translate('skinPickerEquip');
+                } else if (canUnlock) {
+                    state.textContent = translate('skinPickerUnlock');
+                } else {
+                    state.textContent = translate('skinPickerLocked', {
+                        count: Math.min(progress, required),
+                        required
+                    });
+                }
+
+                option.append(swatch, skinName, state);
+                option.addEventListener('click', () => {
+                    if (isUnlocked) {
+                        equipSkin(skin, setSkinPickerStatus);
+                    } else if (canUnlock) {
+                        unlockSkin(skin, setSkinPickerStatus);
+                    }
+                });
+                skinPickerOptions.appendChild(option);
+            });
+        };
+        const unlockSkin = (skin, setStatus) => {
+            const missionRequired = skinMissionRequirements[skin];
+            const required = missionRequired || skinAchievementRequirements[skin];
+            const progress = missionRequired ? completedMissionCount : unlockedAchievementCount;
+            if (progress < required) {
+                setStatus(missionRequired ? 'skinCommandNeedMissions' : 'skinCommandNeedAchievements', {
+                    skin: translate(skinNames[skin]),
+                    count: progress,
+                    required
+                });
+                return;
+            }
+            if (unlockedSkinIds.has(skin)) {
+                setStatus('skinCommandAlreadyUnlocked', { skin: translate(skinNames[skin]) });
+                return;
+            }
+
+            const nextUnlocked = new Set(unlockedSkinIds);
+            nextUnlocked.add(skin);
+            try {
+                localStorage.setItem(unlockedSkinsStorageKey, JSON.stringify(Array.from(nextUnlocked)));
+            } catch (error) {
+                console.error('Não foi possível salvar as skins desbloqueadas.', error);
+                setStatus('skinCommandStorageError');
+                return;
+            }
+            unlockedSkinIds = nextUnlocked;
+            setStatus('skinCommandUnlocked', { skin: translate(skinNames[skin]) });
+            renderSkinPicker();
+        };
+        const equipSkin = (skin, setStatus) => {
+            if (skin !== 'default') {
+                const missionRequired = skinMissionRequirements[skin];
+                const required = missionRequired || skinAchievementRequirements[skin];
+                const progress = missionRequired ? completedMissionCount : unlockedAchievementCount;
+                if (!unlockedSkinIds.has(skin) || progress < required) {
+                    setStatus(
+                        missionRequired && progress < required ? 'skinCommandNeedMissions' : 'skinCommandLocked',
+                        { count: progress, required }
+                    );
+                    return;
+                }
+            }
+            try {
+                localStorage.setItem(activeSkinStorageKey, skin);
+            } catch (error) {
+                console.error('Não foi possível salvar a skin ativa.', error);
+                setStatus('skinCommandStorageError');
+                return;
+            }
+            activeSkinId = skin;
+            applyActiveSkin();
+            setStatus('skinCommandApplied', {
+                skin: skin === 'default' ? translate('skinClassic') : translate(skinNames[skin])
+            });
+            renderSkinPicker();
+        };
+        const executeSkinCommand = () => {
+            const parts = skinCommandInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            skinCommandInput.value = '';
+            if (parts.length === 0 || ['help', 'ajuda'].includes(parts[0])) {
+                setSkinCommandStatus('skinCommandHelpText');
+                return;
+            }
+            if (['skins', 'skin', 'list', 'listar'].includes(parts[0]) && parts.length === 1) {
+                const available = ['default', ...Array.from(unlockedSkinIds)]
+                    .filter((id) => {
+                        if (id === 'default') return true;
+                        const missionRequired = skinMissionRequirements[id];
+                        return missionRequired
+                            ? completedMissionCount >= missionRequired
+                            : unlockedAchievementCount >= skinAchievementRequirements[id];
+                    })
+                    .map((id) => id === 'default' ? translate('skinClassic') : translate(skinNames[id]));
+                setSkinCommandStatus('skinCommandList', { skins: available.join(', ') });
+                return;
+            }
+            if (parts.length !== 2) {
+                setSkinCommandStatus('skinCommandUnknown');
+                return;
+            }
+
+            const [command, skin] = parts;
+            if (['unlock', 'desbloquear', 'liberar'].includes(command)) {
+                if (!Object.prototype.hasOwnProperty.call(skinNames, skin)) {
+                    setSkinCommandStatus('skinCommandUnknown');
+                    return;
+                }
+                unlockSkin(skin, setSkinCommandStatus);
+                return;
+            }
+            if (['use', 'equip', 'usar', 'equipar'].includes(command)) {
+                if (skin !== 'default' && !Object.prototype.hasOwnProperty.call(skinNames, skin)) {
+                    setSkinCommandStatus('skinCommandUnknown');
+                    return;
+                }
+                equipSkin(skin, setSkinCommandStatus);
+                return;
+            }
+            setSkinCommandStatus('skinCommandUnknown');
+        };
+        applyActiveSkin();
+        const achievementStorageKeyForProfile = () => (
+            `buuro-unlocked-achievements-v1:${window.GameScoreCounter.getProfileId()}`
+        );
+        let achievementStorageKey = achievementStorageKeyForProfile();
         const pendingAchievementNotifications = [];
         let knownUnlockedAchievements = null;
         let currentAchievementNotification = null;
         let achievementToastTimer = null;
 
+        const loadKnownAchievements = () => {
+            knownUnlockedAchievements = null;
+            try {
+                const savedAchievements = localStorage.getItem(achievementStorageKey);
+                if (savedAchievements !== null) {
+                    const parsedAchievements = JSON.parse(savedAchievements);
+                    if (Array.isArray(parsedAchievements)) {
+                        knownUnlockedAchievements = new Set(
+                            parsedAchievements.filter((name) => typeof name === 'string')
+                        );
+                    }
+                }
+            } catch (error) {
+                console.error('Não foi possível carregar o histórico de conquistas.', error);
+            }
+        };
         const achievementIcon = (name) => {
             const lowerName = name.toLocaleLowerCase('pt-BR');
             if (lowerName.includes('famos') || lowerName.includes('celebr') || lowerName.includes('retrato') || lowerName.includes('estrela') || lowerName.includes('ícone') || lowerName.includes('fotográfica') || lowerName.includes('rosto')) return '🌟';
             if (lowerName.includes('naval') || lowerName.includes('navio') || lowerName.includes('frota') || lowerName.includes('almirante') || lowerName.includes('mares')) return '⚓';
-            if (lowerName.includes('mira')) return '🎯';
+            if (lowerName.includes('mira') || lowerName.includes('precisão')) return '🎯';
             if (lowerName.includes('tetris') || lowerName.includes('tetramin') || lowerName.includes('linhas')) return '🧱';
             if (lowerName.includes('marmota') || lowerName.includes('mirador') || lowerName.includes('buraco') || lowerName.includes('marrom')) return '⚡';
             if (lowerName.includes('bandeira') || lowerName.includes('vexil')) return '🚩';
@@ -1168,20 +1803,6 @@
             if (lowerName.includes('elite') || lowerName.includes('imparável') || lowerName.includes('persist') || lowerName.includes('perfeito')) return '🏅';
             return '🏆';
         };
-
-        try {
-            const savedAchievements = localStorage.getItem(achievementStorageKey);
-            if (savedAchievements !== null) {
-                const parsedAchievements = JSON.parse(savedAchievements);
-                if (Array.isArray(parsedAchievements)) {
-                    knownUnlockedAchievements = new Set(
-                        parsedAchievements.filter((name) => typeof name === 'string')
-                    );
-                }
-            }
-        } catch (error) {
-            console.error('Não foi possível carregar o histórico de conquistas.', error);
-        }
 
         const showNextAchievementNotification = () => {
             if (achievementToastTimer !== null || pendingAchievementNotifications.length === 0) return;
@@ -1233,6 +1854,23 @@
             const { scores, total } = readAchievementProgress();
             const unlocked = achievementDefinitions.filter(({ unlocked: isUnlocked }) => isUnlocked(scores, total));
             const currentUnlockedNames = new Set(unlocked.map(({ name }) => name));
+            unlockedAchievementCount = unlocked.length;
+            if (
+                unlockedAchievementCount >= skinAchievementRequirements.legendary
+                && !unlockedSkinIds.has('legendary')
+            ) {
+                unlockedSkinIds.add('legendary');
+                try {
+                    localStorage.setItem(unlockedSkinsStorageKey, JSON.stringify(Array.from(unlockedSkinIds)));
+                    setSkinCommandStatus('skinLegendaryUnlocked');
+                } catch (error) {
+                    console.error('Não foi possível salvar o desbloqueio da skin lendária.', error);
+                    setSkinCommandStatus('skinCommandStorageError');
+                }
+            }
+            updateMissionSkinUnlock();
+            updateSkinAchievementProgress();
+            renderSkinPicker();
 
             if (knownUnlockedAchievements === null) {
                 knownUnlockedAchievements = currentUnlockedNames;
@@ -1301,6 +1939,9 @@
         } catch (error) {
             playerName = playerName || '';
         }
+        achievementStorageKey = achievementStorageKeyForProfile();
+        unlockedMagnitudeAchievementIds = loadMagnitudeAchievementIds();
+        loadKnownAchievements();
 
         if (!playerName && !returningToMenu) window.location.replace('nome.html');
         else {
@@ -1407,6 +2048,10 @@
             viewSettingsButton.textContent = translate(
                 viewSettingsButton.getAttribute('aria-expanded') === 'true' ? 'hideSettings' : 'settings'
             );
+            setSkinCommandStatus('skinCommandReady');
+            updateSkinAchievementProgress();
+            renderSkinPicker();
+            skinPickerStatus.textContent = '';
             musicButton.textContent = translate(menuMusic.paused ? 'musicPlay' : 'musicPause');
             if (!menuMusic.paused) musicStatus.textContent = translate('musicPlaying');
             else if (musicPlaybackError) musicStatus.textContent = translate('musicPlayError');
@@ -1419,6 +2064,9 @@
         });
 
         window.addEventListener('buuro-challenges-updated', () => {
+            updateMissionSkinUnlock();
+            updateSkinAchievementProgress();
+            renderSkinPicker();
             if (!challengeMenu.hidden) renderChallenges();
         });
 
@@ -1545,15 +2193,70 @@
             }
         });
 
+        const settingsTabs = [settingsGeneralTab, settingsSkinsTab, settingsSkinCommandsTab];
+        const selectSettingsTab = (selectedTab) => {
+            settingsTabs.forEach((tab) => {
+                const isSelected = tab === selectedTab;
+                tab.setAttribute('aria-selected', String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+            });
+            settingsGeneralPanel.hidden = selectedTab !== settingsGeneralTab;
+            settingsSkinsPanel.hidden = selectedTab !== settingsSkinsTab;
+            skinMenu.hidden = selectedTab !== settingsSkinCommandsTab;
+            if (selectedTab !== settingsGeneralTab) {
+                checkForNewAchievements();
+            }
+            if (selectedTab === settingsSkinCommandsTab) {
+                setSkinCommandStatus('skinCommandReady');
+            }
+        };
+
+        settingsTabs.forEach((tab) => {
+            tab.addEventListener('click', () => selectSettingsTab(tab));
+            tab.addEventListener('keydown', (event) => {
+                const currentIndex = settingsTabs.indexOf(tab);
+                let nextIndex = currentIndex;
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                    nextIndex = (currentIndex + 1) % settingsTabs.length;
+                } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                    nextIndex = (currentIndex - 1 + settingsTabs.length) % settingsTabs.length;
+                } else if (event.key === 'Home') {
+                    nextIndex = 0;
+                } else if (event.key === 'End') {
+                    nextIndex = settingsTabs.length - 1;
+                } else {
+                    return;
+                }
+                event.preventDefault();
+                settingsTabs[nextIndex].focus();
+                selectSettingsTab(settingsTabs[nextIndex]);
+            });
+        });
+
+        document.getElementById('skin-command-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            executeSkinCommand();
+        });
+
         window.addEventListener('storage', (event) => {
             if (event.key === playerNameKey) {
                 playerName = (event.newValue || '').trim();
                 updateMenuTitle();
                 updateProfileDisplay();
+                achievementStorageKey = achievementStorageKeyForProfile();
+                loadKnownAchievements();
+            }
+            if (
+                event.key === magnitudeAchievementStorageKeyForProfile()
+                || event.key === playerNameKey
+                || event.key === null
+            ) {
+                unlockedMagnitudeAchievementIds = loadMagnitudeAchievementIds();
             }
             if (
                 event.key === 'buuro-game-scores-by-profile-v1'
                 || event.key === playerNameKey
+                || event.key === magnitudeAchievementStorageKeyForProfile()
                 || event.key === null
             ) {
                 checkForNewAchievements();

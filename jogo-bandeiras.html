@@ -382,6 +382,9 @@
                 button.classList.add('correct');
                 score += 100;
                 scoreDisplay.textContent = score;
+                if (window.GameScoreCounter) {
+                    window.GameScoreCounter.add('bandeiras', 100);
+                }
                 feedback.textContent = 'Resposta correta! Você ganhou 100 pontos.';
             } else {
                 button.classList.add('wrong');
@@ -417,10 +420,6 @@
             const correctAnswers = score / 100;
             document.getElementById('final-message').textContent =
                 `Você acertou ${correctAnswers} de ${selectedCountries.length} bandeiras.`;
-
-            if (window.GameScoreCounter && score > 0) {
-                window.GameScoreCounter.add('bandeiras', score);
-            }
         }
 
         window.addEventListener('buuro-language-applied', localizeCountryOptions);

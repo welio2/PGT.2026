@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="gameRunner">Corrida Relâmpago</title>
+    <link rel="stylesheet" href="site-preferences.css">
+    <script src="site-preferences.js"></script>
+    <script src="site-language.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: radial-gradient(circle at top, #f8dca8, #eabf85 65%, #d89c69);
+            color: #23364a;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+        }
+
+        .runner {
+            width: min(960px, 100%);
+            padding: clamp(20px, 4vw, 36px);
+            border: 2px solid #fff3d4;
+            border-radius: 24px;
+            background: linear-gradient(155deg, #fff8e9, #f8e6c6);
+            box-shadow: 0 24px 70px rgba(90, 50, 25, 0.24);
+        }
+
+        .topbar,
+        .stats,
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .topbar { margin-bottom: 20px; }
+
+        .back-button {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            padding: 0 15px;
+            border: 1px solid #c9d9d6;
+            border-radius: 12px;
+            background: #fffaf0;
+            color: #315a70;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background-color 140ms ease, transform 140ms ease;
+        }
+
+        .back-button:hover {
+            transform: translateY(-1px);
+            background: #e8f2e8;
+        }
+
+        .back-button:focus-visible {
+            outline: 3px solid #d98b4d;
+            outline-offset: 3px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #254356;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            margin: 8px 0 0;
+            color: #577180;
+            line-height: 1.5;
+        }
+
+        .stats { justify-content: flex-end; flex-wrap: wrap; }
+
+        .stat {
+            min-width: 112px;
+            padding: 9px 13px;
+            border: 1px solid #e8c99a;
+            border-radius: 12px;
+            background: #fffaf0;
+            color: #577180;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .stat strong {
+            display: block;
+            margin-top: 3px;
+            color: #254356;
+            font-size: 1.2rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .arena {
+            overflow: hidden;
+            margin-top: 22px;
+            border: 2px solid #dfb879;
+            border-radius: 18px;
+            background: #f5d69f;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            touch-action: manipulation;
+        }
+
+        .status {
+            min-height: 28px;
+            margin: 13px 0;
+            color: #38586a;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .controls { justify-content: center; flex-wrap: wrap; }
+
+        button {
+            min-height: 46px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #285a70, #3c8790);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 800;
+        }
+
+        button:hover:not(:disabled) { filter: brightness(1.08); }
+        button:disabled { cursor: default; opacity: 0.55; }
+        button.secondary { background: #d98b4d; }
+
+        .hint {
+            margin: 18px 0 0;
+            color: #70808a;
+            text-align: center;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 620px) {
+            body { padding: 10px; }
+            .runner { padding: 18px 14px; border-radius: 16px; }
+            .topbar { align-items: flex-start; flex-direction: column; }
+            .stats { justify-content: flex-start; }
+            .stat { min-width: 96px; }
+            .controls button { flex: 1 1 42%; padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="runner">
+        <div class="topbar">
+            <a class="back-button" href="index.html?menu=1#menu-container" data-i18n="runnerBackMenu">← Voltar ao menu</a>
+            <div class="stats">
+                <div class="stat"><span data-i18n="runnerScore">Pontos</span><strong id="score">0</strong></div>
+                <div class="stat"><span data-i18n="runnerBest">Recorde</span><strong id="best-score">0</strong></div>
+            </div>
+        </div>
+
+        <header>
+            <h1 data-i18n="gameRunner">Corrida Relâmpago</h1>
+            <p class="subtitle" data-i18n="descriptionRunner">Guie um papa-léguas veloz por trilhas abertas e salte sobre coiotes e cactos.</p>
+        </header>
+
+        <div class="arena">
+            <canvas id="game" width="960" height="320" aria-label="Jogo de corrida: pule os obstáculos" data-i18n-aria-label="runnerCanvasLabel"></canvas>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <div class="controls">
+            <button id="start" type="button" data-i18n="runnerStart">Começar corrida</button>
+            <button id="jump" type="button" data-i18n="runnerJump" hidden>Pular</button>
+            <button id="pause" class="secondary" type="button" data-i18n="runnerPause" hidden>Pausar</button>
+        </div>
+        <p class="hint" data-i18n="runnerInstructions">Pressione Espaço ou ↑, ou toque em Pular, para saltar sobre coiotes e cactos.</p>
+    </main>
+
+    <script src="score-counter.js"></script>
+    <script>
+        const canvas = document.getElementById('game');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const bestDisplay = document.getElementById('best-score');
+        const statusDisplay = document.getElementById('status');
+        const startButton = document.getElementById('start');
+        const jumpButton = document.getElementById('jump');
+        const pauseButton = document.getElementById('pause');
+        const groundY = 258;
+        const player = { x: 112, y: groundY - 54, width: 62, height: 54, velocity: 0, grounded: true };
+        const gravity = 1560;
+        const jumpVelocity = -610;
+        const bestStorageKey = `buuro-corrida-best-v1:${window.GameScoreCounter.getProfileId()}`;
+        let state = 'ready';
+        let obstacles = [];
+        let distance = 0;
+        let score = 0;
+        let bestScore = 0;
+        let speed = 330;
+        let spawnTimer = 1.2;
+        let previousTime = 0;
+
+        const t = (key) => window.BuuroLanguage.translate(key);
+
+        try {
+            bestScore = Number(localStorage.getItem(bestStorageKey)) || 0;
+        } catch (error) {
+            console.error('Não foi possível carregar o recorde da corrida.', error);
+        }
+        bestDisplay.textContent = bestScore.toLocaleString(window.BuuroLanguage.current);
+        statusDisplay.textContent = t('runnerStatusReady');
+
+        function drawBackground() {
+            const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            sky.addColorStop(0, '#f8dca8');
+            sky.addColorStop(1, '#f4c783');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(255, 249, 218, 0.76)';
+            ctx.beginPath();
+            ctx.arc(790, 72, 34, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#e8b779';
+            ctx.beginPath();
+            ctx.moveTo(0, 205);
+            ctx.quadraticCurveTo(170, 142, 330, 204);
+            ctx.quadraticCurveTo(510, 132, 700, 204);
+            ctx.quadraticCurveTo(840, 160, 960, 205);
+            ctx.lineTo(960, groundY);
+            ctx.lineTo(0, groundY);
+            ctx.fill();
+
+            ctx.fillStyle = '#cc9562';
+            ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+            ctx.fillStyle = '#a86e4a';
+            ctx.fillRect(0, groundY, canvas.width, 5);
+
+            const offset = state === 'playing' ? (distance * 2.4) % 70 : 0;
+            ctx.fillStyle = 'rgba(111, 73, 52, 0.44)';
+            for (let x = -offset; x < canvas.width; x += 70) {
+                ctx.fillRect(x, groundY + 27, 24, 3);
+            }
+
+            ctx.fillStyle = '#9b7954';
+            for (let x = 26; x < canvas.width; x += 170) {
+                ctx.fillRect(x, 191 + (x % 3) * 4, 3, 18);
+                ctx.fillRect(x - 7, 196 + (x % 3) * 4, 17, 3);
+            }
+        }
+
+        function drawBird() {
+            const x = player.x;
+            const y = player.y;
+            ctx.save();
+            ctx.translate(x, y);
+
+            ctx.fillStyle = '#276f91';
+            ctx.beginPath();
+            ctx.moveTo(17, 29);
+            ctx.lineTo(-25, 20);
+            ctx.lineTo(-10, 34);
+            ctx.lineTo(-27, 45);
+            ctx.lineTo(17, 42);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#3d91a2';
+            ctx.beginPath();
+            ctx.ellipse(31, 31, 25, 19, -0.08, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#e5dfc2';
+            ctx.beginPath();
+            ctx.ellipse(25, 34, 13, 9, -0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#367b91';
+            ctx.beginPath();
+            ctx.arc(46, 19, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#d7a345';
+            ctx.beginPath();
+            ctx.moveTo(40, 8);
+            ctx.lineTo(35, -3);
+            ctx.lineTo(45, 4);
+            ctx.lineTo(50, -7);
+            ctx.lineTo(54, 9);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#f2a64a';
+            ctx.beginPath();
+            ctx.moveTo(58, 18);
+            ctx.lineTo(75, 23);
+            ctx.lineTo(58, 28);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(50, 16, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#27364b';
+            ctx.beginPath();
+            ctx.arc(51, 16, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#d7a345';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(25, 46);
+            ctx.lineTo(23, 54);
+            ctx.lineTo(17, 54);
+            ctx.moveTo(43, 45);
+            ctx.lineTo(42, 53);
+            ctx.lineTo(36, 53);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawCoyote(obstacle) {
+            const x = obstacle.x;
+            const y = groundY - obstacle.height;
+            ctx.save();
+            ctx.translate(x + obstacle.width, y);
+            ctx.scale(-1, 1);
+            ctx.fillStyle = '#9b7958';
+            ctx.beginPath();
+            ctx.ellipse(31, 29, 25, 13, -0.05, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#b2926d';
+            ctx.beginPath();
+            ctx.arc(51, 17, 13, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#806448';
+            ctx.beginPath();
+            ctx.moveTo(41, 12);
+            ctx.lineTo(42, 0);
+            ctx.lineTo(50, 8);
+            ctx.closePath();
+            ctx.moveTo(51, 9);
+            ctx.lineTo(59, 1);
+            ctx.lineTo(60, 14);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#d5bd98';
+            ctx.beginPath();
+            ctx.moveTo(57, 19);
+            ctx.lineTo(70, 23);
+            ctx.lineTo(58, 27);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#202b36';
+            ctx.beginPath();
+            ctx.arc(55, 14, 2, 0, Math.PI * 2);
+            ctx.arc(69, 23, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#806448';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(17, 36);
+            ctx.lineTo(13, 47);
+            ctx.moveTo(41, 37);
+            ctx.lineTo(44, 47);
+            ctx.moveTo(10, 26);
+            ctx.quadraticCurveTo(-4, 13, -12, 21);
+            ctx.stroke();
+
+            ctx.fillStyle = '#806448';
+            ctx.beginPath();
+            ctx.ellipse(-5, 18, 8, 5, -0.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCactus(obstacle) {
+            const y = groundY - obstacle.height;
+            ctx.save();
+            ctx.strokeStyle = '#347b55';
+            ctx.lineWidth = 12;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(obstacle.x + 21, groundY);
+            ctx.lineTo(obstacle.x + 21, y + 4);
+            ctx.moveTo(obstacle.x + 21, y + 26);
+            ctx.lineTo(obstacle.x + 9, y + 26);
+            ctx.lineTo(obstacle.x + 9, y + 15);
+            ctx.moveTo(obstacle.x + 21, y + 36);
+            ctx.lineTo(obstacle.x + 34, y + 36);
+            ctx.lineTo(obstacle.x + 34, y + 24);
+            ctx.stroke();
+            ctx.strokeStyle = '#9bce83';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(obstacle.x + 17, y + 13);
+            ctx.lineTo(obstacle.x + 21, y + 17);
+            ctx.moveTo(obstacle.x + 25, y + 21);
+            ctx.lineTo(obstacle.x + 21, y + 25);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function render() {
+            drawBackground();
+            obstacles.forEach((obstacle) => {
+                if (obstacle.type === 'coyote') drawCoyote(obstacle);
+                else drawCactus(obstacle);
+            });
+            drawBird();
+        }
+
+        function jump() {
+            if (state !== 'playing' || !player.grounded) return;
+            player.velocity = jumpVelocity;
+            player.grounded = false;
+        }
+
+        function createObstacle() {
+            const isCoyote = Math.random() < 0.58;
+            if (isCoyote) {
+                obstacles.push({ type: 'coyote', x: canvas.width + 10, width: 70, height: 48 });
+            } else {
+                const cactusCount = 1 + Math.floor(Math.random() * 3);
+                for (let index = 0; index < cactusCount; index += 1) {
+                    obstacles.push({
+                        type: 'cactus',
+                        x: canvas.width + 10 + index * 37,
+                        width: 42,
+                        height: 48
+                    });
+                }
+            }
+            spawnTimer = 0.9 + Math.random() * 0.75;
+        }
+
+        function endGame() {
+            state = 'over';
+            statusDisplay.textContent = t('runnerStatusGameOver');
+            startButton.hidden = false;
+            startButton.textContent = t('runnerRestart');
+            jumpButton.hidden = true;
+            pauseButton.hidden = true;
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestDisplay.textContent = bestScore.toLocaleString(window.BuuroLanguage.current);
+                try {
+                    localStorage.setItem(bestStorageKey, String(bestScore));
+                } catch (error) {
+                    console.error('Não foi possível salvar o recorde da corrida.', error);
+                }
+            }
+            if (score > 0) window.GameScoreCounter.add('corrida', score);
+        }
+
+        function update(delta) {
+            distance += speed * delta;
+            score = Math.floor(distance / 20);
+            speed = Math.min(650, 330 + distance * 0.012);
+            scoreDisplay.textContent = score.toLocaleString(window.BuuroLanguage.current);
+
+            player.velocity += gravity * delta;
+            player.y += player.velocity * delta;
+            if (player.y >= groundY - player.height) {
+                player.y = groundY - player.height;
+                player.velocity = 0;
+                player.grounded = true;
+            }
+
+            spawnTimer -= delta;
+            if (spawnTimer <= 0) createObstacle();
+            obstacles.forEach((obstacle) => { obstacle.x -= speed * delta; });
+            obstacles = obstacles.filter((obstacle) => obstacle.x + obstacle.width > 0);
+
+            const playerBox = {
+                left: player.x + 9,
+                right: player.x + player.width - 8,
+                top: player.y + 8,
+                bottom: player.y + player.height - 2
+            };
+            const hit = obstacles.some((obstacle) => {
+                const obstacleTop = groundY - obstacle.height + 5;
+                return playerBox.right > obstacle.x + 7
+                    && playerBox.left < obstacle.x + obstacle.width - 5
+                    && playerBox.bottom > obstacleTop;
+            });
+            if (hit) endGame();
+        }
+
+        function frame(time) {
+            const delta = Math.min((time - (previousTime || time)) / 1000, 0.04);
+            previousTime = time;
+            if (state === 'playing') update(delta);
+            render();
+            requestAnimationFrame(frame);
+        }
+
+        function startGame() {
+            state = 'playing';
+            obstacles = [];
+            distance = 0;
+            score = 0;
+            speed = 330;
+            spawnTimer = 1.1;
+            player.y = groundY - player.height;
+            player.velocity = 0;
+            player.grounded = true;
+            scoreDisplay.textContent = '0';
+            statusDisplay.textContent = t('runnerStatusPlaying');
+            startButton.hidden = true;
+            jumpButton.hidden = false;
+            jumpButton.disabled = false;
+            pauseButton.hidden = false;
+            pauseButton.textContent = t('runnerPause');
+            previousTime = 0;
+        }
+
+        function togglePause() {
+            if (state === 'playing') {
+                state = 'paused';
+                statusDisplay.textContent = t('runnerStatusPaused');
+                pauseButton.textContent = t('runnerResume');
+                jumpButton.disabled = true;
+            } else if (state === 'paused') {
+                state = 'playing';
+                statusDisplay.textContent = t('runnerStatusPlaying');
+                pauseButton.textContent = t('runnerPause');
+                jumpButton.disabled = false;
+                previousTime = 0;
+            }
+        }
+
+        startButton.addEventListener('click', startGame);
+        jumpButton.addEventListener('click', jump);
+        pauseButton.addEventListener('click', togglePause);
+        canvas.addEventListener('pointerdown', () => {
+            if (state === 'playing') jump();
+        });
+        window.addEventListener('keydown', (event) => {
+            if (event.code === 'Space' || event.code === 'ArrowUp') {
+                event.preventDefault();
+                if (state === 'ready' || state === 'over') startGame();
+                else jump();
+            } else if (event.code === 'KeyP') {
+                togglePause();
+            }
+        });
+        window.addEventListener('buuro-language-changed', () => {
+            statusDisplay.textContent = t(
+                state === 'ready' ? 'runnerStatusReady'
+                    : state === 'paused' ? 'runnerStatusPaused'
+                        : state === 'over' ? 'runnerStatusGameOver'
+                            : 'runnerStatusPlaying'
+            );
+            if (state === 'over') startButton.textContent = t('runnerRestart');
+            if (state === 'paused') pauseButton.textContent = t('runnerResume');
+            if (state === 'playing') pauseButton.textContent = t('runnerPause');
+        });
+
+        render();
+        requestAnimationFrame(frame);
+    </script>
+</body>
+</html>

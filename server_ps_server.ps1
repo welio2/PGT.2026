@@ -26,41 +26,63 @@ function Get-ContentType {
 }
 
 while ($listener.IsListening) {
-    $context = $listener.GetContext()
-    $request = $context.Request
-    $response = $context.Response
-    $path = $request.Url.AbsolutePath.TrimStart('/')
-    $path = [System.Uri]::UnescapeDataString($path)
+    try {
+        $context = $listener.GetContext()
+    } catch {
+        if ($listener.IsListening) {
+            throw
+        }
+        break
+    }
 
-    if ($path -eq '') {
-        if (Test-Path "index.html") {
-            $path = 'index.html'
-        } elseif (Test-Path "jogo-forca-completo.html") {
-            $path = 'jogo-forca-completo.html'
+    $response = $context.Response
+
+    try {
+        $path = $context.Request.Url.AbsolutePath.TrimStart('/')
+        $path = [System.Uri]::UnescapeDataString($path)
+
+        if ($path -eq '') {
+            if (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'index.html') -PathType Leaf) {
+                $path = 'index.html'
+            } elseif (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'jogo-forca-completo.html') -PathType Leaf) {
+                $path = 'jogo-forca-completo.html'
+            }
+        }
+
+        if ($path -match '\.\.') {
+            $response.StatusCode = 400
+            $response.ContentType = 'text/plain; charset=utf-8'
+            $buf = [System.Text.Encoding]::UTF8.GetBytes('400 Bad Request')
+            $response.OutputStream.Write($buf, 0, $buf.Length)
+        } else {
+            $file = Join-Path $PSScriptRoot $path
+            if (Test-Path -LiteralPath $file -PathType Leaf) {
+                $bytes = [System.IO.File]::ReadAllBytes($file)
+                $response.ContentType = Get-ContentType ([System.IO.Path]::GetExtension($file))
+                $response.ContentLength64 = $bytes.Length
+                $response.OutputStream.Write($bytes, 0, $bytes.Length)
+            } else {
+                $response.StatusCode = 404
+                $response.ContentType = 'text/plain; charset=utf-8'
+                $buf = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: $path")
+                $response.OutputStream.Write($buf, 0, $buf.Length)
+            }
+        }
+    } catch {
+        Write-Error "Falha ao processar a requisição: $($_.Exception.Message)"
+        try {
+            $response.StatusCode = 500
+            $response.ContentType = 'text/plain; charset=utf-8'
+            $buf = [System.Text.Encoding]::UTF8.GetBytes('500 Internal Server Error')
+            $response.OutputStream.Write($buf, 0, $buf.Length)
+        } catch {
+            Write-Warning "Não foi possível enviar a resposta de erro: $($_.Exception.Message)"
+        }
+    } finally {
+        try {
+            $response.Close()
+        } catch {
+            Write-Warning "Não foi possível fechar a resposta: $($_.Exception.Message)"
         }
     }
-
-    if ($path -match '\.\.') {
-        $response.StatusCode = 400
-        $response.ContentType = 'text/plain'
-        $buf = [System.Text.Encoding]::UTF8.GetBytes('400 Bad Request')
-        $response.OutputStream.Write($buf, 0, $buf.Length)
-        $response.OutputStream.Close()
-        continue
-    }
-
-    $file = Join-Path (Get-Location) $path
-    if (Test-Path $file) {
-        $bytes = [System.IO.File]::ReadAllBytes($file)
-        $response.ContentType = Get-ContentType ([System.IO.Path]::GetExtension($file))
-        $response.ContentLength64 = $bytes.Length
-        $response.OutputStream.Write($bytes, 0, $bytes.Length)
-    } else {
-        $response.StatusCode = 404
-        $response.ContentType = 'text/plain'
-        $buf = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: $path")
-        $response.OutputStream.Write($buf, 0, $buf.Length)
-    }
-
-    $response.OutputStream.Close()
 }

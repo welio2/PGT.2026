@@ -1,3 +1,289 @@
 html.hide-explanatory-text [data-explanatory-text] {
     display: none !important;
 }
+
+html.skin-neon body {
+    background: radial-gradient(circle at top, #30204f, #10152e 60%, #070812 100%) !important;
+}
+
+html.skin-neon :focus-visible { outline-color: #a78bfa; }
+html.skin-neon body button:not(.profile-action),
+html.skin-neon body .btn { background-image: linear-gradient(135deg, #a78bfa, #38bdf8); }
+
+html.skin-arcade body {
+    background: radial-gradient(circle at top, #27351b, #121b13 60%, #080d0a 100%) !important;
+}
+
+html.skin-arcade :focus-visible { outline-color: #bef264; }
+html.skin-arcade body button:not(.profile-action),
+html.skin-arcade body .btn { background-image: linear-gradient(135deg, #bef264, #facc15); }
+
+html.skin-ocean body {
+    background: radial-gradient(circle at top, #123f5c, #0b1c32 60%, #050b16 100%) !important;
+}
+
+html.skin-ocean :focus-visible { outline-color: #67e8f9; }
+html.skin-ocean body button:not(.profile-action),
+html.skin-ocean body .btn { background-image: linear-gradient(135deg, #22d3ee, #3b82f6); }
+
+html.skin-green body {
+    background: radial-gradient(circle at top, #14532d, #0b2418 60%, #040c08 100%) !important;
+}
+
+html.skin-green :focus-visible { outline-color: #4ade80; }
+html.skin-green body button:not(.profile-action),
+html.skin-green body .btn {
+    background-image: linear-gradient(135deg, #4ade80, #16a34a);
+}
+
+html.skin-red body {
+    background: radial-gradient(circle at top, #7f1d1d, #301316 60%, #100609 100%) !important;
+}
+
+html.skin-red :focus-visible { outline-color: #f87171; }
+html.skin-red body button:not(.profile-action),
+html.skin-red body .btn {
+    background-image: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+html.skin-blue body {
+    background: radial-gradient(circle at top, #1e3a8a, #111b3b 60%, #050816 100%) !important;
+}
+
+html.skin-blue :focus-visible { outline-color: #60a5fa; }
+html.skin-blue body button:not(.profile-action),
+html.skin-blue body .btn {
+    background-image: linear-gradient(135deg, #60a5fa, #2563eb);
+}
+
+html.skin-purple body {
+    background: radial-gradient(circle at top, #581c87, #24133d 60%, #090612 100%) !important;
+}
+
+html.skin-purple :focus-visible { outline-color: #d8b4fe; }
+html.skin-purple body button:not(.profile-action),
+html.skin-purple body .btn {
+    background-image: linear-gradient(135deg, #c084fc, #7e22ce);
+}
+
+html.skin-orange body {
+    background: radial-gradient(circle at top, #7c2d12, #3a1b13 60%, #100906 100%) !important;
+}
+
+html.skin-orange :focus-visible { outline-color: #fdba74; }
+html.skin-orange body button:not(.profile-action),
+html.skin-orange body .btn {
+    background-image: linear-gradient(135deg, #fb923c, #ea580c);
+}
+
+html.skin-pink body {
+    background: radial-gradient(circle at top, #831843, #3b142c 60%, #100610 100%) !important;
+}
+
+html.skin-pink :focus-visible { outline-color: #f9a8d4; }
+html.skin-pink body button:not(.profile-action),
+html.skin-pink body .btn {
+    background-image: linear-gradient(135deg, #f472b6, #db2777);
+}
+
+html.skin-legendary body {
+    background: radial-gradient(circle at top, #54401a, #231b30 58%, #090812 100%) !important;
+}
+
+html.skin-legendary :focus-visible { outline-color: #fde68a; }
+html.skin-legendary body button:not(.profile-action),
+html.skin-legendary body .btn {
+    background-image: linear-gradient(135deg, #fde047, #f59e0b);
+}
+
+html.skin-mission body {
+    background: radial-gradient(circle at top, #164e63, #10243b 60%, #080d1a 100%) !important;
+}
+
+html.skin-mission :focus-visible { outline-color: #67e8f9; }
+html.skin-mission body button:not(.profile-action),
+html.skin-mission body .btn {
+    background-image: linear-gradient(135deg, #67e8f9, #6366f1);
+}
+
+html.theme-light {
+    color-scheme: light;
+}
+
+html.theme-light body {
+    background: #f1f5f9 !important;
+    color: #1e293b !important;
+}
+
+html.theme-light body :where(*):not(svg):not(path) {
+    color: #1e293b !important;
+}
+
+html.theme-light body :is(
+    .profile-menu,
+    .profile-header,
+    .profile-details,
+    .settings-menu,
+    .skin-commands,
+    .achievement-menu,
+    .challenge-menu,
+    .achievement-toast,
+    .hero,
+    .option-card,
+    .info-box,
+    .game,
+    .game-card,
+    .game-container,
+    .game-wrapper,
+    .game-board,
+    .container,
+    .card,
+    .panel,
+    .question-card,
+    .question-container,
+    .quote-container,
+    .board,
+    .board-section,
+    .board-wrapper,
+    .boards-container,
+    .game-controls,
+    .scoreboard,
+    .status-panel,
+    .status-bar,
+    .status-item,
+    .status-block,
+    .difficulty-panel,
+    .side-panel,
+    .next-panel,
+    .stat-box,
+    .npc-card,
+    .daily-quiz-container,
+    .log-box,
+    .game-over
+) {
+    background-color: #fff !important;
+    background-image: none !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.theme-light body button,
+html.theme-light body .btn,
+html.theme-light body input,
+html.theme-light body select,
+html.theme-light body textarea {
+    background-color: #fff !important;
+    background-image: none !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+}
+
+html.skin-neon {
+    --light-skin-background: radial-gradient(circle at top, #f5f3ff, #f8fafc 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #ddd6fe, #bfdbfe);
+    --light-skin-text: #312e81;
+    --light-skin-border: #c4b5fd;
+}
+
+html.skin-arcade {
+    --light-skin-background: radial-gradient(circle at top, #f7fee7, #f8fafc 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #ecfccb, #fef08a);
+    --light-skin-text: #365314;
+    --light-skin-border: #bef264;
+}
+
+html.skin-ocean {
+    --light-skin-background: radial-gradient(circle at top, #ecfeff, #f0f9ff 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #cffafe, #bfdbfe);
+    --light-skin-text: #164e63;
+    --light-skin-border: #67e8f9;
+}
+
+html.skin-green {
+    --light-skin-background: radial-gradient(circle at top, #f0fdf4, #f8fafc 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #bbf7d0, #86efac);
+    --light-skin-text: #14532d;
+    --light-skin-border: #86efac;
+}
+
+html.skin-red {
+    --light-skin-background: radial-gradient(circle at top, #fef2f2, #fff7f7 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #fecaca, #fca5a5);
+    --light-skin-text: #7f1d1d;
+    --light-skin-border: #fca5a5;
+}
+
+html.skin-blue {
+    --light-skin-background: radial-gradient(circle at top, #eff6ff, #f8fafc 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #bfdbfe, #93c5fd);
+    --light-skin-text: #1e3a8a;
+    --light-skin-border: #93c5fd;
+}
+
+html.skin-purple {
+    --light-skin-background: radial-gradient(circle at top, #faf5ff, #f8fafc 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+    --light-skin-text: #581c87;
+    --light-skin-border: #d8b4fe;
+}
+
+html.skin-orange {
+    --light-skin-background: radial-gradient(circle at top, #fff7ed, #fffbf5 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #fed7aa, #fdba74);
+    --light-skin-text: #7c2d12;
+    --light-skin-border: #fdba74;
+}
+
+html.skin-pink {
+    --light-skin-background: radial-gradient(circle at top, #fdf2f8, #fff7fb 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #fbcfe8, #f9a8d4);
+    --light-skin-text: #831843;
+    --light-skin-border: #f9a8d4;
+}
+
+html.skin-legendary {
+    --light-skin-background: radial-gradient(circle at top, #fffbeb, #fffdf5 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #fef3c7, #fde68a);
+    --light-skin-text: #713f12;
+    --light-skin-border: #fcd34d;
+}
+
+html.skin-mission {
+    --light-skin-background: radial-gradient(circle at top, #ecfeff, #f5f7ff 65%, #fff);
+    --light-skin-accent: linear-gradient(135deg, #cffafe, #c7d2fe);
+    --light-skin-text: #164e63;
+    --light-skin-border: #67e8f9;
+}
+
+html.theme-light[class*="skin-"] body {
+    background: var(--light-skin-background) !important;
+}
+
+html.theme-light[class*="skin-"] body :is(
+    .hero,
+    .option-card,
+    .info-box,
+    .game,
+    .game-card,
+    .game-container,
+    .game-wrapper,
+    .game-board,
+    .container,
+    .card,
+    .panel,
+    .question-card,
+    .board,
+    .board-section,
+    .board-wrapper,
+    .side-panel,
+    .next-panel
+) {
+    border-color: var(--light-skin-border) !important;
+}
+
+html.theme-light[class*="skin-"] body button:not(.profile-action),
+html.theme-light[class*="skin-"] body .btn {
+    background: var(--light-skin-accent) !important;
+    border-color: var(--light-skin-border) !important;
+    color: var(--light-skin-text) !important;
+}

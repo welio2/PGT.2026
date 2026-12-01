@@ -19,6 +19,120 @@
         { id: 'weekly-five-games', period: 'weekly', metric: 'games', target: 5, reward: 300, titleKey: 'challengeWeeklyFiveGamesTitle', descriptionKey: 'challengeWeeklyFiveGamesDescription' },
         { id: 'weekly-2500-points', period: 'weekly', metric: 'points', target: 2500, reward: 500, titleKey: 'challengeWeekly2500Title', descriptionKey: 'challengeWeekly2500Description' }
     ];
+    const challengeTitleFallbacks = {
+        'daily-100-points': 'Faça 100 pontos hoje',
+        'daily-two-games': 'Jogue dois jogos diferentes hoje',
+        'daily-500-points': 'Faça 500 pontos hoje',
+        'weekly-1000-points': 'Faça 1.000 pontos esta semana',
+        'weekly-five-games': 'Jogue cinco jogos diferentes esta semana',
+        'weekly-2500-points': 'Faça 2.500 pontos esta semana'
+    };
+    let challengeNotificationDialog;
+
+    function showChallengeCompletionNotification(challenges) {
+        if (!challenges.length || !document.body) return;
+
+        if (!challengeNotificationDialog) {
+            const style = document.createElement('style');
+            style.textContent = `
+                .buuro-challenge-notification {
+                    width: min(440px, calc(100vw - 32px));
+                    padding: 24px;
+                    border: 1px solid rgba(245, 197, 66, 0.75);
+                    border-radius: 16px;
+                    background: #172033;
+                    color: #fff;
+                    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+                    font-family: Arial, sans-serif;
+                }
+                .buuro-challenge-notification::backdrop {
+                    background: rgba(0, 0, 0, 0.65);
+                }
+                .buuro-challenge-notification h2 {
+                    margin: 0 0 16px;
+                    color: #ffe07a;
+                    font-size: 1.35rem;
+                }
+                .buuro-challenge-notification ul {
+                    display: grid;
+                    gap: 12px;
+                    margin: 0;
+                    padding: 0;
+                    list-style: none;
+                }
+                .buuro-challenge-notification li {
+                    display: grid;
+                    gap: 5px;
+                    line-height: 1.4;
+                }
+                .buuro-challenge-notification li span {
+                    color: rgba(255, 255, 255, 0.75);
+                    font-size: 0.9rem;
+                }
+                .buuro-challenge-notification button {
+                    min-height: 42px;
+                    margin-top: 20px;
+                    padding: 0 18px;
+                    border: 0;
+                    border-radius: 8px;
+                    background: #f5c542;
+                    color: #172033;
+                    cursor: pointer;
+                    font: inherit;
+                    font-weight: 700;
+                }
+            `;
+            document.head.appendChild(style);
+
+            challengeNotificationDialog = document.createElement('dialog');
+            challengeNotificationDialog.className = 'buuro-challenge-notification';
+            challengeNotificationDialog.setAttribute('aria-labelledby', 'buuro-challenge-notification-title');
+
+            const heading = document.createElement('h2');
+            heading.id = 'buuro-challenge-notification-title';
+            heading.textContent = 'Missão concluída!';
+
+            const list = document.createElement('ul');
+            list.id = 'buuro-challenge-notification-list';
+
+            const closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.textContent = 'Continuar';
+            closeButton.addEventListener('click', () => challengeNotificationDialog.close());
+
+            challengeNotificationDialog.append(heading, list, closeButton);
+            document.body.appendChild(challengeNotificationDialog);
+        }
+
+        const translator = window.BuuroLanguage;
+        const heading = challengeNotificationDialog.querySelector('h2');
+        const closeButton = challengeNotificationDialog.querySelector('button');
+        if (translator && typeof translator.translate === 'function') {
+            heading.textContent = translator.translate('challengeNotificationTitle');
+            closeButton.textContent = translator.translate('continue');
+        }
+
+        const list = challengeNotificationDialog.querySelector('ul');
+        list.textContent = '';
+        challenges.forEach((challenge) => {
+            const item = document.createElement('li');
+            const title = document.createElement('strong');
+            title.textContent = translator && typeof translator.translate === 'function'
+                ? translator.translate(challenge.titleKey)
+                : challengeTitleFallbacks[challenge.id];
+
+            const reward = document.createElement('span');
+            reward.textContent = translator && typeof translator.translate === 'function'
+                ? translator.translate('challengeReward', {
+                    points: challenge.reward.toLocaleString(translator.current)
+                })
+                : `Recompensa: +${challenge.reward} pontos.`;
+
+            item.append(title, reward);
+            list.appendChild(item);
+        });
+        if (!challengeNotificationDialog.open) challengeNotificationDialog.showModal();
+    }
 
     function formatLocalDate(date) {
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -87,9 +201,23 @@
                     : emptyChallengePeriod(periods.daily),
                 weekly: stored && isValidChallengePeriod(stored.weekly, periods.weekly)
                     ? stored.weekly
-                    : emptyChallengePeriod(periods.weekly)
+                    : emptyChallengePeriod(periods.weekly),
+                completedMissions: stored
+                    && Number.isSafeInteger(stored.completedMissions)
+                    && stored.completedMissions >= 0
+                    ? stored.completedMissions
+                    : (stored && isValidChallengePeriod(stored.daily, periods.daily)
+                        ? stored.daily.completed.length
+                        : 0) + (stored && isValidChallengePeriod(stored.weekly, periods.weekly)
+                        ? stored.weekly.completed.length
+                        : 0)
             };
-            if (!stored || progress.daily !== stored.daily || progress.weekly !== stored.weekly) {
+            if (
+                !stored
+                || progress.daily !== stored.daily
+                || progress.weekly !== stored.weekly
+                || progress.completedMissions !== stored.completedMissions
+            ) {
                 saveChallengeProgress(profileId, progress);
             }
             return progress;
@@ -106,7 +234,8 @@
         const periods = currentChallengePeriods();
         const progress = {
             daily: emptyChallengePeriod(periods.daily),
-            weekly: emptyChallengePeriod(periods.weekly)
+            weekly: emptyChallengePeriod(periods.weekly),
+            completedMissions: 0
         };
         fallbackChallengeProfiles[profileId] = progress;
         return progress;
@@ -118,6 +247,7 @@
         const progress = readChallengeProgress(profileId);
         progress.daily.points += points;
         progress.weekly.points += points;
+        const newlyCompletedChallenges = [];
         [progress.daily, progress.weekly].forEach((period) => {
             if (!period.games.includes(game)) period.games.push(game);
         });
@@ -128,10 +258,13 @@
             const value = challenge.metric === 'points' ? period.points : period.games.length;
             if (value >= challenge.target && !period.completed.includes(challenge.id)) {
                 period.completed.push(challenge.id);
+                newlyCompletedChallenges.push(challenge);
                 reward += challenge.reward;
             }
         });
+        progress.completedMissions += newlyCompletedChallenges.length;
         saveChallengeProgress(profileId, progress);
+        showChallengeCompletionNotification(newlyCompletedChallenges);
 
         if (reward > 0) {
             const scores = readScores(profileId);
@@ -251,6 +384,9 @@
     }
 
     window.GameScoreCounter = {
+        getProfileId() {
+            return currentProfileId();
+        },
         add(game, points) {
             const amount = Math.max(0, Math.round(Number(points) || 0));
             if (!amount) return 0;
@@ -274,6 +410,9 @@
     };
 
     window.GameChallenges = {
+        getCompletedMissionCount() {
+            return readChallengeProgress(currentProfileId()).completedMissions;
+        },
         getProgress() {
             const progress = readChallengeProgress(currentProfileId());
             return challengeDefinitions.map((challenge) => {

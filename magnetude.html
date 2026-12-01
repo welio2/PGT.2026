@@ -497,6 +497,22 @@
             loadRound();
         }
 
+        function recordPerfectMagnitudeAchievement() {
+            if (totalScore !== maxScore || !window.GameScoreCounter) return;
+
+            try {
+                const storageKey = `buuro-magnitude-achievements-v1:${window.GameScoreCounter.getProfileId()}`;
+                const unlocked = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (!Array.isArray(unlocked)) throw new Error('Invalid Magnitude achievement progress.');
+                if (!unlocked.includes('perfect-run')) {
+                    unlocked.push('perfect-run');
+                    localStorage.setItem(storageKey, JSON.stringify(unlocked));
+                }
+            } catch (error) {
+                console.error('Não foi possível salvar a conquista de precisão do Magnitude.', error);
+            }
+        }
+
         slider.addEventListener('input', () => {
             if (!locked) targetShape.style.height = `${slider.value}px`;
         });
@@ -532,6 +548,7 @@
                 document.getElementById('game-area').style.display = 'none';
                 document.getElementById('game-over').style.display = 'block';
                 document.getElementById('final-score').textContent = `${totalScore} / ${maxScore}`;
+                recordPerfectMagnitudeAchievement();
                 return;
             }
             loadRound();
