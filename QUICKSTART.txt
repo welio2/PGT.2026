@@ -1,0 +1,79 @@
+🎴 SOLITÁRIO COM C# E GO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ INICIO RÁPIDO:
+
+1. Clique duas vezes em: launcher.bat
+2. Escolha C# ou Go
+3. Abra seu navegador em: http://localhost:8080
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 INSTRUÇÕES DIRETAS:
+
+Para C#:
+  → Clique em: run-csharp.bat
+  OU no PowerShell: dotnet run
+
+Para Go:
+  → Clique em: run-go.bat
+  OR no PowerShell: go run server.Go
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 ARQUIVOS DO PROJETO:
+
+Servidor:
+  • Program.cs       (Servidor C#)
+  • server.Go        (Servidor Go)
+
+Jogo:
+  • index.html       (Página)
+  • style.css        (Estilos)
+  • script.js        (Lógica)
+  • aria-math.mp3    (Música)
+
+Configuração:
+  • solitario.csproj (Config C#)
+  • go.mod           (Config Go)
+
+Scripts:
+  • launcher.bat     (Menu interativo)
+  • run-csharp.bat   (Executar C#)
+  • run-go.bat       (Executar Go)
+
+Documentação:
+  • README.md        (Documentação principal)
+  • SETUP.md         (Guia detalhado)
+  • QUICKSTART.txt   (Este arquivo)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ RECURSOS:
+
+✅ Jogo de solitário clássico
+✅ Música Aria Math (Minecraft)
+✅ Controle de volume
+✅ Cronômetro
+✅ Contador de movimentos
+✅ Tema lunar escuro
+✅ Renderização profissional
+✅ Responsivo (mobile/tablet)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 PRÓXIMOS PASSOS:
+
+1. Abra launcher.bat ou run-csharp.bat/run-go.bat
+2. Aguarde o servidor iniciar
+3. Abra http://localhost:8080
+4. Clique em 🔊 para ligar a música
+5. Divirta-se! 🌙
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 PARA MAIS INFORMAÇÕES:
+Leia: README.md ou SETUP.md
+
+🌙 Bom jogo! 🎴
