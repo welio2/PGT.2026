@@ -147,11 +147,11 @@
             const playerName = nameInput.value.trim();
             if (!playerName) return;
 
-            let destination = 'index.html#menu-container';
+            let destination = 'index.html?menu=1#menu-container';
             try {
                 localStorage.setItem(playerNameKey, playerName);
             } catch (error) {
-                destination = `index.html?nome=${encodeURIComponent(playerName)}#menu-container`;
+                destination = `index.html?nome=${encodeURIComponent(playerName)}&menu=1#menu-container`;
             }
             window.location.href = destination;
         });

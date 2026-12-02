@@ -259,7 +259,7 @@ h1 {
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
         inset 0 -2px 3px rgba(0, 0, 0, 0.05);
     font-weight: bold;
-    font-size: 1.5em;
+    font-size: 1em;
     z-index: 1;
     position: relative;
     overflow: hidden;
@@ -345,7 +345,7 @@ h1 {
 }
 
 .card-back::after {
-    content: 'S';
+    content: '♠';
     position: absolute;
     font-size: 2.5em;
     top: 50%;
@@ -440,7 +440,7 @@ h1 {
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
         inset 0 -2px 3px rgba(0, 0, 0, 0.05);
     font-weight: bold;
-    font-size: 1.5em;
+    font-size: 1em;
     margin-top: 20px;
     z-index: 1;
     overflow: hidden;
@@ -553,7 +553,7 @@ h1 {
     display: grid;
     justify-items: center;
     gap: 1px;
-    font-size: 0.88em;
+    font-size: 14px;
     line-height: 1;
     font-weight: 800;
     pointer-events: none;
@@ -571,11 +571,11 @@ h1 {
 }
 
 .card-corner strong {
-    font-size: 1.05em;
+    font-size: 1em;
 }
 
 .card-center-suit {
-    font-size: 2.65em;
+    font-size: 44px;
     line-height: 1;
     text-shadow: 0 2px 2px rgba(15, 23, 42, 0.2);
     pointer-events: none;
@@ -616,7 +616,7 @@ h1 {
 }
 
 .tableau-card.facedown::after {
-    content: 'S';
+    content: '♠';
     position: absolute;
     font-size: 2em;
     opacity: 0.65;
@@ -771,11 +771,11 @@ h1 {
     }
 
     .card-corner {
-        font-size: 0.7em;
+        font-size: 10px;
     }
 
     .card-center-suit {
-        font-size: 2em;
+        font-size: 28px;
     }
 
     .score-summary {
