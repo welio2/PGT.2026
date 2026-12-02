@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Áudio de fundo -->
+        <audio id="bgMusic" preload="auto" loop>
+            <source src="c418_aria_math.mp3" type="audio/mpeg">
+            <p>Seu navegador não suporta HTML5 Audio.</p>
+        </audio>
+        
+        <h1>🌙 Solitário 🌙</h1>
+        <div class="info-bar">
+            <div class="info">
+                <span>Movimentos: <strong id="moves">0</strong></span>
+                <span>Tempo: <strong id="timer">00:00</strong></span>
+            </div>
+            <div class="controls">
+                <button id="musicBtn" class="music-btn" title="Ativar/Desativar música">🔊 Música</button>
+                <button id="resetBtn" class="btn">Novo Jogo</button>
+                <a class="menu-btn" href="../index.html?menu=1">← Voltar ao menu</a>
+            </div>
+        </div>
+
+        <div class="game-board">
+            <!-- Stock e Waste -->
+            <div class="top-section">
+                <div class="pile" id="stock" title="Clique para virar cartas">
+                    <div class="card-back"></div>
+                </div>
+                <div class="waste-container">
+                    <div id="waste" class="pile empty">
+                        <div class="empty-text">Vazio</div>
+                    </div>
+                </div>
+                <div class="foundation-section">
+                    <div class="foundation" id="foundation-0" data-suit="♠"></div>
+                    <div class="foundation" id="foundation-1" data-suit="♥"></div>
+                    <div class="foundation" id="foundation-2" data-suit="♣"></div>
+                    <div class="foundation" id="foundation-3" data-suit="♦"></div>
+                </div>
+            </div>
+
+            <!-- Tableau -->
+            <div class="tableau-scroll" aria-label="Tabuleiro de cartas" tabindex="0">
+                <div class="tableau-section">
+                    <div class="column" id="column-0">
+                        <div class="pile" data-column="0"></div>
+                    </div>
+                    <div class="column" id="column-1">
+                        <div class="pile" data-column="1"></div>
+                    </div>
+                    <div class="column" id="column-2">
+                        <div class="pile" data-column="2"></div>
+                    </div>
+                    <div class="column" id="column-3">
+                        <div class="pile" data-column="3"></div>
+                    </div>
+                    <div class="column" id="column-4">
+                        <div class="pile" data-column="4"></div>
+                    </div>
+                    <div class="column" id="column-5">
+                        <div class="pile" data-column="5"></div>
+                    </div>
+                    <div class="column" id="column-6">
+                        <div class="pile" data-column="6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="score-summary">
+            <span>Pontos da partida: <strong id="score">0</strong></span>
+            <span>Total no sistema: <strong data-score-total="solitario">0</strong></span>
+        </div>
+        <div class="status" id="status"></div>
+    </div>
+
+    <script src="../score-counter.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
