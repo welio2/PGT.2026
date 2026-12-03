@@ -501,6 +501,11 @@
         let musicStep = 0;
         let feedbackState = null;
         let musicStatusState = null;
+        window.addEventListener('buuro-audio-settings-changed', (event) => {
+            if (!musicGain || !audioContext) return;
+            const gain = event.detail.enabled ? 0.65 * event.detail.volume : 0;
+            musicGain.gain.setTargetAtTime(gain, audioContext.currentTime, 0.02);
+        });
 
         function refreshLocalizedInterface() {
             document.querySelector('title').textContent = translateLocal('Acerte o Famoso');
@@ -664,7 +669,8 @@
                 if (!audioContext) {
                     audioContext = new AudioContextConstructor();
                     musicGain = audioContext.createGain();
-                    musicGain.gain.setValueAtTime(0.65, audioContext.currentTime);
+                    const audioSettings = window.BuuroGameSettings || { volume: 1 };
+                    musicGain.gain.setValueAtTime(0.65 * audioSettings.volume, audioContext.currentTime);
                     musicGain.connect(audioContext.destination);
                 }
 
@@ -830,5 +836,6 @@
         refreshLocalizedInterface();
         startGame();
     </script>
+    <script src="game-settings.js" data-menu-url="index.html?menu=1#menu-container"></script>
 </body>
 </html>

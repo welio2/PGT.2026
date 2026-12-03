@@ -210,33 +210,6 @@
             box-shadow: 0 22px 48px rgba(240,123,63,0.35);
         }
 
-        .music-button {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 30;
-            min-height: 48px;
-            padding: 0 16px;
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 999px;
-            background: rgba(18,24,37,0.9);
-            color: #fff;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .music-button:hover {
-            transform: translateY(-2px);
-            background: rgba(255,255,255,0.12);
-        }
-
-        .music-button:focus-visible {
-            outline: 3px solid #f5c542;
-            outline-offset: 3px;
-        }
-
         .visually-hidden {
             position: absolute;
             width: 1px;
@@ -506,6 +479,30 @@
             height: 18px;
             margin: 0;
             accent-color: #f5c542;
+        }
+
+        .music-settings {
+            display: grid;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .music-settings h3 {
+            color: #f5c542;
+            font-size: 0.95rem;
+        }
+
+        .music-volume {
+            width: 100%;
+            accent-color: #f5c542;
+        }
+
+        .music-volume-value {
+            justify-self: end;
+            color: #f5c542;
+            font-variant-numeric: tabular-nums;
         }
 
         .preference-status {
@@ -955,7 +952,6 @@
     <script src="site-language.js"></script>
 </head>
 <body>
-    <button class="music-button" id="music-button" type="button" aria-pressed="false" data-i18n="musicPlay">▶ Tocar música</button>
     <button class="profile-button" id="profile-button" type="button" aria-label="Perfil do jogador" data-i18n-aria-label="profileButtonLabel" aria-controls="profile-menu" aria-expanded="false">J</button>
     <audio id="menu-music" src="The%20Jackson%205%20I%20Want%20You%20Back%20on%20The%20Ed%20Sullivan%20Show%20-%20The%20Ed%20Sullivan%20Show.mp3" loop preload="none"></audio>
     <span class="visually-hidden" id="music-status" aria-live="polite"></span>
@@ -1039,6 +1035,19 @@
                     <span data-i18n="showExplanations">Mostrar textos explicativos</span>
                 </label>
                 <p class="preference-status" id="explanatory-text-status" role="status" aria-live="polite"></p>
+                <section class="music-settings" aria-labelledby="music-settings-title">
+                    <h3 id="music-settings-title" data-i18n="musicSettingsTitle">Música do menu</h3>
+                    <label class="preference-toggle" for="music-enabled">
+                        <input id="music-enabled" type="checkbox">
+                        <span data-i18n="musicEnabledLabel">Ativar música</span>
+                    </label>
+                    <label class="language-setting" for="music-volume">
+                        <span data-i18n="musicVolumeLabel">Volume da música</span>
+                        <input class="music-volume" id="music-volume" type="range" min="0" max="100" step="5" value="40" data-i18n-aria-label="musicVolumeLabel">
+                        <span class="music-volume-value" id="music-volume-value">40%</span>
+                    </label>
+                    <p class="preference-status" id="music-settings-status" role="status" aria-live="polite"></p>
+                </section>
                 <div class="profile-actions">
                     <button class="profile-action" type="button" id="change-photo" data-i18n="changePhoto">Editar foto de perfil</button>
                     <button class="profile-action" type="button" id="remove-photo" data-i18n="removePhoto" hidden>Remover foto</button>
@@ -1076,7 +1085,7 @@
     <main class="menu-container" id="menu-container" hidden>
         <section class="hero">
             <h1 id="menu-title">Olá!</h1>
-            <p data-explanatory-text data-i18n="heroDescription">Escolha um dos 16 jogos abaixo para começar.</p>
+            <p data-explanatory-text data-i18n="heroDescription">Escolha um dos 17 jogos abaixo para começar.</p>
         </section>
 
         <section class="options-grid">
@@ -1207,6 +1216,14 @@
                     <a class="btn" href="tetris.html" data-i18n-play="gameTetris">Jogar Tetris</a>
                 </div>
             </article>
+
+            <article class="option-card">
+                <h2><span aria-hidden="true">🏎️</span> <span data-i18n="gameRoadFighter">Road Fighter</span></h2>
+                <p data-explanatory-text data-i18n="descriptionRoadFighter">Desvie do tráfego, abasteça seu carro e acelere até a linha de chegada.</p>
+                <div class="button-group">
+                    <a class="btn" href="road-fighter.html" data-i18n-play="gameRoadFighter">Jogar Road Fighter</a>
+                </div>
+            </article>
         </section>
 
         <section class="info-panel" data-explanatory-text>
@@ -1225,7 +1242,7 @@
         </section>
 
         <footer>
-            <p data-explanatory-text data-i18n="footerMenu">Menu com 16 jogos em ordem alfabética.</p>
+            <p data-explanatory-text data-i18n="footerMenu">Menu com 17 jogos em ordem alfabética.</p>
             <p class="grand-score"><span data-i18n="totalScore">Pontuação total dos jogos</span>: <span data-score-grand-total>0</span></p>
         </footer>
     </main>
@@ -1315,8 +1332,13 @@
         const achievementToastName = document.getElementById('achievement-toast-name');
         const achievementToastDescription = document.getElementById('achievement-toast-description');
         const menuMusic = document.getElementById('menu-music');
-        const musicButton = document.getElementById('music-button');
         const musicStatus = document.getElementById('music-status');
+        const musicEnabledToggle = document.getElementById('music-enabled');
+        const musicVolumeControl = document.getElementById('music-volume');
+        const musicVolumeValue = document.getElementById('music-volume-value');
+        const musicSettingsStatus = document.getElementById('music-settings-status');
+        const musicEnabledStorageKey = 'buuro-menu-music-enabled-v1';
+        const musicVolumeStorageKey = 'buuro-menu-music-volume-v1';
         const translate = (key, values) => window.BuuroLanguage.translate(key, values);
         const getAchievementName = (achievement) => (
             achievement.nameKey
@@ -1416,6 +1438,29 @@
             });
         };
         let musicPlaybackError = false;
+        let musicSettingsStorageError = false;
+        let musicEnabled = false;
+        let musicVolume = 40;
+        try {
+            musicEnabled = localStorage.getItem(musicEnabledStorageKey) === 'true';
+            const storedVolume = localStorage.getItem(musicVolumeStorageKey);
+            if (storedVolume !== null) {
+                const savedVolume = Number(storedVolume);
+                if (Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 100) {
+                    musicVolume = savedVolume;
+                }
+            }
+        } catch (error) {
+            musicSettingsStorageError = true;
+            console.error('Não foi possível carregar as configurações de música.', error);
+        }
+        musicEnabledToggle.checked = musicEnabled;
+        musicVolumeControl.value = String(musicVolume);
+        musicVolumeValue.textContent = `${musicVolume}%`;
+        menuMusic.volume = musicVolume / 100;
+        if (musicSettingsStorageError) {
+            musicSettingsStatus.textContent = translate('preferenceSaveError');
+        }
         const params = new URLSearchParams(window.location.search);
         const queryName = params.get('nome');
         const returningToMenu = params.get('menu') === '1';
@@ -2070,12 +2115,26 @@
             if (!challengeMenu.hidden) renderChallenges();
         });
 
-        musicButton.addEventListener('click', async () => {
-            if (!menuMusic.paused) {
+        const saveMusicSetting = (key, value) => {
+            try {
+                localStorage.setItem(key, value);
+                musicSettingsStorageError = false;
+                musicSettingsStatus.textContent = '';
+            } catch (error) {
+                musicSettingsStorageError = true;
+                console.error('Não foi possível salvar as configurações de música.', error);
+                musicSettingsStatus.textContent = translate('preferenceSaveError');
+            }
+        };
+
+        const setMusicEnabled = async (enabled) => {
+            musicEnabled = enabled;
+            musicEnabledToggle.checked = enabled;
+            saveMusicSetting(musicEnabledStorageKey, String(enabled));
+            if (!enabled) {
                 menuMusic.pause();
                 return;
             }
-
             musicPlaybackError = false;
             musicStatus.textContent = '';
             try {
@@ -2085,18 +2144,23 @@
                 console.error('Não foi possível reproduzir a música do menu.', error);
                 musicStatus.textContent = translate('musicPlayError');
             }
+        };
+
+        musicEnabledToggle.addEventListener('change', () => setMusicEnabled(musicEnabledToggle.checked));
+        musicVolumeControl.addEventListener('input', () => {
+            musicVolume = Number(musicVolumeControl.value);
+            menuMusic.volume = musicVolume / 100;
+            musicVolumeValue.textContent = `${musicVolume}%`;
+            saveMusicSetting(musicVolumeStorageKey, String(musicVolume));
         });
 
         menuMusic.addEventListener('play', () => {
             musicPlaybackError = false;
-            musicButton.textContent = translate('musicPause');
-            musicButton.setAttribute('aria-pressed', 'true');
             musicStatus.textContent = translate('musicPlaying');
         });
 
         menuMusic.addEventListener('pause', () => {
-            musicButton.textContent = translate('musicPlay');
-            musicButton.setAttribute('aria-pressed', 'false');
+            musicEnabledToggle.checked = musicEnabled;
             if (!musicPlaybackError) musicStatus.textContent = translate('musicPaused');
         });
 
@@ -2104,6 +2168,8 @@
             musicPlaybackError = true;
             musicStatus.textContent = translate('musicLoadError');
         });
+
+        if (musicEnabled) setMusicEnabled(true);
 
         profileButton.addEventListener('click', () => {
             const isOpen = profileMenu.classList.toggle('open');

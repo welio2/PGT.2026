@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111">
+    <title>Road Fighter</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 18px;
+            background: radial-gradient(circle at top, #263238, #101417 68%);
+            color: #fff;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        .game {
+            width: min(760px, 100%);
+            padding: clamp(16px, 3vw, 28px);
+            border: 1px solid #53615c;
+            border-radius: 18px;
+            background: #18201d;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+        }
+
+        .topbar,
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .topbar { margin-bottom: 16px; }
+
+        h1 {
+            margin: 0;
+            color: #f5c542;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            letter-spacing: 0.04em;
+        }
+
+        .menu-link {
+            flex: 0 0 auto;
+            padding: 10px 12px;
+            border: 1px solid #57635e;
+            border-radius: 9px;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .menu-link:hover,
+        .menu-link:focus-visible { background: #2b3832; }
+
+        .arena {
+            overflow: hidden;
+            border: 3px solid #57635e;
+            background: #000;
+            box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        .actions {
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        button {
+            min-height: 44px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 9px;
+            background: #d92626;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        button:hover:not(:disabled) { filter: brightness(1.15); }
+        button:disabled { cursor: default; opacity: 0.55; }
+        button.secondary { background: #47534d; }
+
+        .touch-controls {
+            display: none;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .touch-controls button {
+            min-height: 50px;
+            padding: 0 8px;
+            background: #31443a;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .hint {
+            margin: 14px 0 0;
+            color: #c4cec8;
+            text-align: center;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        @media (pointer: coarse), (max-width: 700px) {
+            .touch-controls { display: grid; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .game { padding: 12px 8px; border-radius: 12px; }
+            .topbar { align-items: flex-start; }
+            .menu-link { padding: 8px; }
+            .touch-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .actions button { flex: 1 1 40%; padding: 0 10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="game">
+        <header class="topbar">
+            <h1>ROAD FIGHTER</h1>
+            <a class="menu-link" href="index.html?menu=1#menu-container">← Menu principal</a>
+        </header>
+
+        <div class="arena">
+            <canvas id="gameCanvas" width="520" height="600" aria-label="Pista do jogo Road Fighter"></canvas>
+        </div>
+
+        <div class="actions">
+            <button id="startButton" type="button">Começar corrida</button>
+            <button id="pauseButton" class="secondary" type="button" disabled>Pausar</button>
+            <button id="restartButton" class="secondary" type="button">Reiniciar</button>
+        </div>
+
+        <div class="touch-controls" aria-label="Controles de toque">
+            <button type="button" data-control="ArrowLeft" aria-label="Virar à esquerda">◀ Esquerda</button>
+            <button type="button" data-control="ArrowUp" aria-label="Acelerar">▲ Acelerar</button>
+            <button type="button" data-control="ArrowDown" aria-label="Frear">▼ Frear</button>
+            <button type="button" data-control="ArrowRight" aria-label="Virar à direita">Direita ▶</button>
+        </div>
+
+        <p class="hint">Acelere e desvie dos carros. Pegue os carros azuis para abastecer.<br>
+            Use as setas ou WASD. Evite as bordas e alcance a chegada!</p>
+    </main>
+
+    <script>
+        (() => {
+            const canvas = document.getElementById("gameCanvas");
+            const ctx = canvas.getContext("2d");
+            const startButton = document.getElementById("startButton");
+            const pauseButton = document.getElementById("pauseButton");
+            const restartButton = document.getElementById("restartButton");
+            const maxDistance = 15000;
+            const maxSpeed = 320;
+            const player = { x: 225, y: 480, width: 28, height: 46, color: "#d92626" };
+            const keys = new Set();
+            let state = "ready";
+            let score = 0;
+            let fuel = 100;
+            let distance = 0;
+            let speed = 0;
+            let roadOffset = 0;
+            let spawnTimer = 0;
+            let enemies = [];
+            let gameOverReason = "";
+            let previousTime = 0;
+
+            function resetGame(startImmediately) {
+                score = 0;
+                fuel = 100;
+                distance = 0;
+                speed = 0;
+                roadOffset = 0;
+                spawnTimer = 0;
+                enemies = [];
+                player.x = 225;
+                gameOverReason = "";
+                state = startImmediately ? "playing" : "ready";
+                syncButtons();
+            }
+
+            function syncButtons() {
+                startButton.hidden = state === "playing" || state === "paused";
+                startButton.textContent = state === "ready" ? "Começar corrida" : "Jogar novamente";
+                pauseButton.disabled = state !== "playing" && state !== "paused";
+                pauseButton.textContent = state === "paused" ? "Continuar" : "Pausar";
+            }
+
+            function drawCar(x, y, width, height, color, isFuelCar) {
+                if (isFuelCar) {
+                    color = Math.floor(performance.now() / 120) % 2 === 0 ? "#00ccff" : "#ff66cc";
+                }
+
+                ctx.fillStyle = "#111";
+                ctx.fillRect(x - 3, y + 6, 4, 10);
+                ctx.fillRect(x + width - 1, y + 6, 4, 10);
+                ctx.fillRect(x - 3, y + height - 16, 4, 10);
+                ctx.fillRect(x + width - 1, y + height - 16, 4, 10);
+
+                ctx.fillStyle = color;
+                ctx.fillRect(x, y, width, height);
+                ctx.fillStyle = "#222";
+                ctx.fillRect(x + 5, y + 12, width - 10, height - 22);
+                ctx.fillStyle = color;
+                ctx.fillRect(x + 7, y + 16, width - 14, height - 28);
+            }
+
+            function spawnEnemy() {
+                const lanes = [165, 205, 245, 285];
+                const isFuel = Math.random() < 0.2;
+                const colors = ["#e6b800", "#2653d9", "#2eb82e"];
+                enemies.push({
+                    x: lanes[Math.floor(Math.random() * lanes.length)],
+                    y: -60,
+                    width: 28,
+                    height: 46,
+                    speed: isFuel ? 140 : 100 + Math.random() * 60,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    isFuel
+                });
+            }
+
+            function update(delta) {
+                if (state !== "playing") return;
+                const frameScale = delta * 60;
+
+                if (keys.has("ArrowUp") || keys.has("KeyW")) {
+                    speed = Math.min(maxSpeed, speed + 2.5 * frameScale);
+                } else if (keys.has("ArrowDown") || keys.has("KeyS")) {
+                    speed = Math.max(0, speed - 5 * frameScale);
+                } else {
+                    speed = Math.max(0, speed - 1.2 * frameScale);
+                }
+
+                if (speed > 10) {
+                    if (keys.has("ArrowLeft") || keys.has("KeyA")) player.x -= 4.5 * frameScale;
+                    if (keys.has("ArrowRight") || keys.has("KeyD")) player.x += 4.5 * frameScale;
+                }
+
+                if (player.x < 150 || player.x + player.width > 330) {
+                    state = "gameover";
+                    gameOverReason = "VOCÊ BATEU NO MURO!";
+                    syncButtons();
+                    return;
+                }
+
+                const moveFactor = speed / 25 * frameScale;
+                roadOffset = (roadOffset + moveFactor) % 60;
+                distance += moveFactor;
+                score += moveFactor;
+                fuel -= 0.045 * frameScale;
+
+                if (fuel <= 0) {
+                    fuel = 0;
+                    state = "gameover";
+                    gameOverReason = "ACABOU O COMBUSTÍVEL!";
+                    syncButtons();
+                    return;
+                }
+
+                if (distance >= maxDistance) {
+                    distance = maxDistance;
+                    state = "win";
+                    syncButtons();
+                    return;
+                }
+
+                if (speed > 30) {
+                    spawnTimer += delta;
+                    const spawnInterval = Math.max(0.48, 1.15 - speed / 480);
+                    if (spawnTimer >= spawnInterval) {
+                        spawnEnemy();
+                        spawnTimer = 0;
+                    }
+                }
+
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    const enemy = enemies[i];
+                    enemy.y += (speed - enemy.speed) / 25 * frameScale;
+                    const collides = player.x < enemy.x + enemy.width &&
+                        player.x + player.width > enemy.x &&
+                        player.y < enemy.y + enemy.height &&
+                        player.y + player.height > enemy.y;
+
+                    if (collides) {
+                        if (enemy.isFuel) {
+                            fuel = Math.min(100, fuel + 25);
+                            score += 500;
+                        } else {
+                            speed *= 0.4;
+                            player.x += player.x < enemy.x ? -22 : 22;
+                        }
+                        enemies.splice(i, 1);
+                        continue;
+                    }
+
+                    if (enemy.y > canvas.height + 100 || enemy.y < -200) {
+                        enemies.splice(i, 1);
+                    }
+                }
+            }
+
+            function drawRoad() {
+                ctx.fillStyle = "#769c18";
+                ctx.fillRect(0, 0, 360, canvas.height);
+
+                ctx.fillStyle = "#555";
+                ctx.fillRect(10, 0, 26, canvas.height);
+                ctx.fillStyle = "#fff";
+                ctx.fillRect(10, 0, 2, canvas.height);
+                ctx.fillRect(34, 0, 2, canvas.height);
+                ctx.fillStyle = "#00ccff";
+                ctx.fillRect(15, 30, 12, 8);
+
+                const progressRatio = Math.min(1, distance / maxDistance);
+                ctx.fillStyle = "#d92626";
+                ctx.fillRect(17, 550 - progressRatio * 510, 12, 18);
+
+                ctx.fillStyle = "#1b4d1b";
+                for (let y = -60; y < canvas.height + 60; y += 60) {
+                    const treeY = y + roadOffset;
+                    ctx.beginPath();
+                    ctx.arc(65, treeY, 14, 0, Math.PI * 2);
+                    ctx.arc(105, treeY + 30, 14, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.fillStyle = "#777";
+                ctx.fillRect(150, 0, 180, canvas.height);
+                for (let y = -60; y < canvas.height + 60; y += 30) {
+                    ctx.fillStyle = Math.floor(y / 30) % 2 === 0 ? "#fff" : "#111";
+                    ctx.fillRect(144, y + roadOffset, 6, 30);
+                    ctx.fillRect(330, y + roadOffset, 6, 30);
+                }
+
+                ctx.fillStyle = "#fff";
+                for (let y = -60; y < canvas.height + 60; y += 60) {
+                    ctx.fillRect(238, y + roadOffset, 4, 30);
+                }
+            }
+
+            function drawHud() {
+                ctx.fillStyle = "#000";
+                ctx.fillRect(360, 0, 160, canvas.height);
+                ctx.fillStyle = "#fff";
+                ctx.font = "bold 20px 'Courier New'";
+                ctx.fillText("1P", 380, 60);
+                ctx.fillText(String(Math.floor(score)).padStart(6, "0"), 380, 90);
+                ctx.fillText(`${Math.floor(speed)} km/h`, 380, 220);
+                ctx.strokeStyle = "#d92626";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(380, 350, 75, 26);
+                ctx.fillStyle = "#fff";
+                ctx.fillText("FUEL", 392, 370);
+                ctx.fillStyle = fuel < 25 ? "#ff3333" : "#fff";
+                ctx.fillText(String(Math.ceil(fuel)).padStart(3, "0"), 415, 405);
+                ctx.font = "bold 14px 'Courier New'";
+                ctx.fillText("DISTÂNCIA", 380, 465);
+                ctx.fillText(`${Math.floor(distance)} m`, 380, 490);
+                ctx.fillStyle = "#9ca3af";
+                ctx.fillText("META 15000 m", 380, 520);
+            }
+
+            function drawOverlay() {
+                if (state === "playing") return;
+                ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.textAlign = "center";
+                ctx.fillStyle = state === "win" ? "#2eb82e" : "#ffcc33";
+                ctx.font = "bold 30px 'Courier New'";
+                const title = state === "win" ? "CHEGADA!" :
+                    state === "gameover" ? "FIM DE JOGO" :
+                    state === "paused" ? "PAUSADO" : "ROAD FIGHTER";
+                ctx.fillText(title, canvas.width / 2, 245);
+                ctx.fillStyle = "#fff";
+                ctx.font = "17px 'Courier New'";
+
+                if (state === "gameover") {
+                    ctx.fillText(gameOverReason, canvas.width / 2, 288);
+                } else if (state === "win") {
+                    ctx.fillText(`PONTUAÇÃO FINAL: ${Math.floor(score)}`, canvas.width / 2, 288);
+                } else if (state === "ready") {
+                    ctx.fillText("Use as setas ou WASD para dirigir", canvas.width / 2, 288);
+                }
+
+                if (state === "ready" || state === "gameover" || state === "win") {
+                    ctx.fillText("Aperte COMEÇAR para jogar", canvas.width / 2, 328);
+                } else if (state === "paused") {
+                    ctx.fillText("Aperte CONTINUAR para voltar", canvas.width / 2, 288);
+                }
+                ctx.textAlign = "start";
+            }
+
+            function draw() {
+                drawRoad();
+                enemies.forEach(enemy => drawCar(enemy.x, enemy.y, enemy.width, enemy.height, enemy.color, enemy.isFuel));
+                drawCar(player.x, player.y, player.width, player.height, player.color, false);
+                drawHud();
+                drawOverlay();
+            }
+
+            function gameLoop(timestamp) {
+                const delta = previousTime === 0 ? 0 : Math.min((timestamp - previousTime) / 1000, 0.05);
+                previousTime = timestamp;
+                update(delta);
+                draw();
+                requestAnimationFrame(gameLoop);
+            }
+
+            window.addEventListener("keydown", event => {
+                if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(event.code)) {
+                    event.preventDefault();
+                }
+                keys.add(event.code);
+            });
+
+            window.addEventListener("keyup", event => keys.delete(event.code));
+            window.addEventListener("blur", () => keys.clear());
+
+            document.querySelectorAll("[data-control]").forEach(button => {
+                const key = button.dataset.control;
+                button.addEventListener("pointerdown", event => {
+                    event.preventDefault();
+                    keys.add(key);
+                    button.setPointerCapture(event.pointerId);
+                });
+                const release = () => keys.delete(key);
+                button.addEventListener("pointerup", release);
+                button.addEventListener("pointercancel", release);
+                button.addEventListener("lostpointercapture", release);
+            });
+
+            startButton.addEventListener("click", () => resetGame(true));
+            restartButton.addEventListener("click", () => resetGame(true));
+            pauseButton.addEventListener("click", () => {
+                if (state === "playing") {
+                    state = "paused";
+                    keys.clear();
+                } else if (state === "paused") {
+                    state = "playing";
+                }
+                syncButtons();
+            });
+
+            syncButtons();
+            requestAnimationFrame(gameLoop);
+        })();
+    </script>
+    <script src="game-settings.js" data-menu-url="index.html?menu=1#menu-container"></script>
+</body>
+</html>

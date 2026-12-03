@@ -1095,6 +1095,10 @@
         const questionAudio = new Audio('sons/sspsurvival-clock-clock-sound-clock-clock-time-10343.mp3');
         questionAudio.preload = 'auto';
         questionAudio.volume = 0.55;
+        window.addEventListener('buuro-audio-settings-changed', (event) => {
+            questionAudio.volume = event.detail.volume;
+            questionAudio.muted = !event.detail.enabled;
+        });
 
         const playQuestionSound = () => {
             if (!questionAudio.paused) {
@@ -1386,5 +1390,6 @@
             } catch (err) { /* ignore */ }
         });
     </script>
+    <script src="game-settings.js" data-menu-url="index.html?menu=1#menu-container"></script>
 </body>
 </html>
